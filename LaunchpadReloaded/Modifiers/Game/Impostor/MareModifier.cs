@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.GameOptions;
+using MiraAPI.Translation;
 using UnityEngine;
 
 namespace LaunchpadRevamped.Modifiers.Game.Impostor;
@@ -9,16 +11,20 @@ namespace LaunchpadRevamped.Modifiers.Game.Impostor;
 /// Ported from TOHO (Mare). While the lights are out you move faster and your kill cooldown is short. The cooldown part is
 /// in ExtraModifierPatches (SetKillTimer); the speed is only changed on the owner's client.
 /// </summary>
-public sealed class MareModifier : ExtraModifier
+public sealed class MareModifier : LPModifier
 {
-    protected override string Key => "mare";
-    protected override string DisplayName => "Mare";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.mare");
 
-    protected override string Description =>
-        $"While the lights are out you move {OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.MareSpeedBoost:0.0}x faster " +
-        $"and your kill cooldown is only {OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.MareKillCooldown:0.#}s.";
+    public override string GetDescription() => MiraLocaleManager.GetParsed(
+        "launchpad.modifier.mare.TabDescription",
+        new Dictionary<string, string>
+        {
+            ["{boost}"] = OptionGroupSingleton<MareOptions>.Instance.SpeedBoost.ToString("0.0"),
+            ["{cooldown}"] = OptionGroupSingleton<MareOptions>.Instance.KillCooldown.ToString("0.#"),
+        });
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.MareChance;
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ImpostorModifierOptions>.Instance.MareChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsImpostorTeam(role);
 
@@ -45,11 +51,11 @@ public sealed class MareModifier : ExtraModifier
 
     private void Begin()
     {
-        var options = OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance;
+        var options = OptionGroupSingleton<MareOptions>.Instance;
         _boosted = true;
-        _factor = 1f + options.MareSpeedBoost;
+        _factor = options.SpeedBoost;
         Player.MyPhysics.Speed *= _factor;
-        Player.SetKillTimer(Mathf.Min(Player.killTimer, options.MareKillCooldown));
+        Player.SetKillTimer(Mathf.Min(Player.killTimer, options.KillCooldown));
     }
 
     private void End()

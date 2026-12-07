@@ -774,4 +774,407 @@ You and the Dark Fairy can see each other.</string>
     <string name="launchpad.darkFairy.marked">Task marked.</string>
     <string name="launchpad.button.setDummyRole">Set Role</string>
     <string name="launchpad.button.setDummyRole.WikiDesc">Freeplay only. Pick a role for the nearest dummy, so you can test roles against it.</string>
+<!-- Fragile, Mare, Temporal, Swift, Clumsy, Last Impostor, Stealer, Quota, Lag, Circumvent, Lucky, Extra Life, Evader, Overclocked, Underclocked, Seer, Watcher, Subversion, Chronos, Necroview, Loyal, Stubborn, Saboteur, Eavesdropper, Radar -->
+    <string name="launchpad.modifier.fragile">Fragile</string>
+    <string name="launchpad.modifier.fragile.TabDescription">If someone attacks you, you die instantly. Shields, dodges and extra lives do not protect you.</string>
+    <string name="launchpad.modifier.mare">Mare</string>
+    <string name="launchpad.modifier.mare.TabDescription">While the lights are out you move {boost}x faster and your kill cooldown is only {cooldown}s.</string>
+    <string name="launchpad.modifier.temporal">Temporal</string>
+    <string name="launchpad.modifier.temporal.TabDescription">Every kill you make adds {seconds}s to the emergency button cooldown.</string>
+    <string name="launchpad.modifier.swift">Swift</string>
+    <string name="launchpad.modifier.swift.TabDescription">Your kills do not make you lunge at the victim.</string>
+    <string name="launchpad.modifier.clumsy">Clumsy</string>
+    <string name="launchpad.modifier.clumsy.TabDescription">Each kill has a {chance}% chance to miss. A miss resets your kill cooldown.</string>
+    <string name="launchpad.modifier.lastImpostor">Last Impostor</string>
+    <string name="launchpad.modifier.lastImpostor.TabDescription">You are the last Impostor. Your kill cooldown is {percent}% shorter.</string>
+    <string name="launchpad.modifier.stealer">Stealer</string>
+    <string name="launchpad.modifier.stealer.TabDescription">Every kill gives you {votes} extra vote(s) in meetings (rounded down).</string>
+    <string name="launchpad.modifier.quota">Quota</string>
+    <string name="launchpad.modifier.quota.TabDescription">You must kill {kills} player(s) to win with your team. Without them you lose.</string>
+    <string name="launchpad.modifier.lag">Lag</string>
+    <string name="launchpad.modifier.lag.TabDescription">Your kills happen {seconds}s late.</string>
+    <string name="launchpad.modifier.circumvent">Circumvent</string>
+    <string name="launchpad.modifier.circumvent.TabDescription">You can no longer use vents.</string>
+    <string name="launchpad.modifier.lucky">Lucky</string>
+    <string name="launchpad.modifier.lucky.TabDescription">Every attack on you has a {chance}% chance to fail.</string>
+    <string name="launchpad.modifier.extraLife">Extra Life</string>
+    <string name="launchpad.modifier.extraLife.TabDescription">The first time someone tries to kill you, you survive.</string>
+    <string name="launchpad.modifier.evader">Evader</string>
+    <string name="launchpad.modifier.evader.TabDescription">When you are voted out, there is a {chance}% chance you are not ejected.</string>
+    <string name="launchpad.modifier.overclocked">Overclocked</string>
+    <string name="launchpad.modifier.overclocked.TabDescription">Your kill cooldown is {percent}% shorter.</string>
+    <string name="launchpad.modifier.underclocked">Underclocked</string>
+    <string name="launchpad.modifier.underclocked.TabDescription">Your kill cooldown is {percent}% longer.</string>
+    <string name="launchpad.modifier.seer">Seer</string>
+    <string name="launchpad.modifier.seer.TabDescription">Whenever another player is killed, your screen flashes red.</string>
+    <string name="launchpad.modifier.watcher">Watcher</string>
+    <string name="launchpad.modifier.watcher.TabDescription">In meetings you can see who everyone voted for, even when votes are anonymous.</string>
+    <string name="launchpad.modifier.subversion">Subversion</string>
+    <string name="launchpad.modifier.subversion.TabDescription">You can use sabotages, even though your role normally cannot.</string>
+    <string name="launchpad.modifier.chronos">Chronos</string>
+    <string name="launchpad.modifier.chronos.TabDescription">If you call a meeting, the discussion time is cut by {cut}%. If someone else calls a meeting while you are alive, it lasts {seconds}s longer.</string>
+    <string name="launchpad.modifier.necroview">Necroview</string>
+    <string name="launchpad.modifier.necroview.TabDescription">In meetings you see the team of every dead player: red Impostor, cyan Crewmate, grey Neutral, purple Coven.</string>
+    <string name="launchpad.modifier.loyal">Loyal</string>
+    <string name="launchpad.modifier.loyal.TabDescription">You cannot be turned. The Vampire's bite and the Puppeteer's control do nothing to you.</string>
+    <string name="launchpad.modifier.stubborn">Stubborn</string>
+    <string name="launchpad.modifier.stubborn.TabDescription">The Eraser cannot erase your role or your modifiers.</string>
+    <string name="launchpad.modifier.saboteur">Saboteur</string>
+    <string name="launchpad.modifier.saboteur.TabDescription">You can use sabotages, even though your role normally cannot.</string>
+    <string name="launchpad.modifier.eavesdropper">Eavesdropper</string>
+    <string name="launchpad.modifier.eavesdropper.TabDescription">When a body is reported you have a {chance}% chance to learn the dead player's role.</string>
+    <string name="launchpad.modifier.radar">Radar</string>
+    <string name="launchpad.modifier.radar.TabDescription">An arrow always points at the closest living player.</string>
+    <string name="launchpad.options.mare">Mare</string>
+    <string name="launchpad.options.mare.speedBoost">Speed Boost In Lights Out</string>
+    <string name="launchpad.options.mare.killCooldown">Kill Cooldown In Lights Out</string>
+    <string name="launchpad.options.temporal">Temporal</string>
+    <string name="launchpad.options.temporal.increase">Button Cooldown Increase Per Kill</string>
+    <string name="launchpad.options.clumsy">Clumsy</string>
+    <string name="launchpad.options.clumsy.missChance">Chance To Miss</string>
+    <string name="launchpad.options.lastImpostor">Last Impostor</string>
+    <string name="launchpad.options.lastImpostor.reduction">Kill Cooldown Reduction</string>
+    <string name="launchpad.options.stealer">Stealer</string>
+    <string name="launchpad.options.stealer.votesPerKill">Extra Votes Per Kill</string>
+    <string name="launchpad.options.quota">Quota</string>
+    <string name="launchpad.options.quota.kills">Kills Needed To Win</string>
+    <string name="launchpad.options.lag">Lag</string>
+    <string name="launchpad.options.lag.delay">Kill Delay</string>
+    <string name="launchpad.options.luckyModifier">Lucky</string>
+    <string name="launchpad.options.luckyModifier.dodgeChance">Chance To Dodge A Kill</string>
+    <string name="launchpad.options.evader">Evader</string>
+    <string name="launchpad.options.evader.escapeChance">Chance To Escape Ejection</string>
+    <string name="launchpad.options.overclocked">Overclocked</string>
+    <string name="launchpad.options.overclocked.reduction">Kill Cooldown Reduction</string>
+    <string name="launchpad.options.underclocked">Underclocked</string>
+    <string name="launchpad.options.underclocked.increase">Kill Cooldown Increase</string>
+    <string name="launchpad.options.chronos">Chronos</string>
+    <string name="launchpad.options.chronos.cut">Discussion Cut When Chronos Calls</string>
+    <string name="launchpad.options.chronos.extend">Discussion Added When Someone Else Calls</string>
+    <string name="launchpad.options.eavesdropper">Eavesdropper</string>
+    <string name="launchpad.options.eavesdropper.revealChance">Chance To Learn A Role</string>
+    <string name="launchpad.options.universalModifiers.fragileChance">Fragile Chance</string>
+    <string name="launchpad.options.impostorModifiers.mareChance">Mare Chance</string>
+    <string name="launchpad.options.impostorModifiers.temporalChance">Temporal Chance</string>
+    <string name="launchpad.options.impostorModifiers.swiftChance">Swift Chance</string>
+    <string name="launchpad.options.impostorModifiers.clumsyChance">Clumsy Chance</string>
+    <string name="launchpad.options.impostorModifiers.stealerChance">Stealer Chance</string>
+    <string name="launchpad.options.impostorModifiers.quotaChance">Quota Chance</string>
+    <string name="launchpad.options.impostorModifiers.lagChance">Lag Chance</string>
+    <string name="launchpad.options.impostorModifiers.circumventChance">Circumvent Chance</string>
+    <string name="launchpad.options.impostorModifiers.lastImpostorChance">Last Impostor Chance</string>
+    <string name="launchpad.options.neutralModifiers.luckyChance">Lucky Chance</string>
+    <string name="launchpad.options.neutralModifiers.extraLifeChance">Extra Life Chance</string>
+    <string name="launchpad.options.neutralModifiers.evaderChance">Evader Chance</string>
+    <string name="launchpad.options.neutralModifiers.overclockedChance">Overclocked Chance</string>
+    <string name="launchpad.options.neutralModifiers.underclockedChance">Underclocked Chance</string>
+    <string name="launchpad.options.neutralModifiers.seerChance">Seer Chance</string>
+    <string name="launchpad.options.neutralModifiers.watcherChance">Watcher Chance</string>
+    <string name="launchpad.options.neutralModifiers.subversionChance">Subversion Chance</string>
+    <string name="launchpad.options.neutralModifiers.chronosChance">Chronos Chance</string>
+    <string name="launchpad.options.covenModifiers.necroviewChance">Necroview Chance</string>
+    <string name="launchpad.options.covenModifiers.loyalChance">Loyal Chance</string>
+    <string name="launchpad.options.covenModifiers.stubbornChance">Stubborn Chance</string>
+    <string name="launchpad.options.covenModifiers.saboteurChance">Saboteur Chance</string>
+    <string name="launchpad.options.covenModifiers.eavesdropperChance">Eavesdropper Chance</string>
+    <string name="launchpad.options.covenModifiers.radarChance">Radar Chance</string>
+    <string name="launchpad.modifier.clumsy.missed">Your kill missed!</string>
+    <string name="launchpad.modifier.lucky.dodged">They dodged your attack!</string>
+    <string name="launchpad.modifier.lucky.youDodged">You dodged an attack!</string>
+    <string name="launchpad.modifier.extraLife.used">They had an extra life!</string>
+    <string name="launchpad.modifier.extraLife.youUsed">You lost your extra life!</string>
+    <string name="launchpad.modifier.evader.escaped">{player} evaded the vote and was not ejected!</string>
+    <string name="launchpad.modifier.eavesdropper.learned">You overheard it: {player} was a {role}.</string>
+    <string name="launchpad.modifier.loyal.resisted">{player} is loyal and cannot be turned!</string>
+    <!-- Batch 1 crewmates ported from TOHO: Analyst, Bodyguard, Celebrity, Empath, Psychic -->
+    <string name="LaunchpadRevamped.Roles.Crewmate.AnalystRole">Analyst</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.AnalystRole.IntroBlurb">Read the scene of a death.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.AnalystRole.MedDescription">Read the scene of a death.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.AnalystRole.TabDescription">Report a body to learn the victim's role
+and, if enabled, the role of the killer.</string>
+    <string name="AnalystWikiDesc">Report a body to learn the victim's role
+and, if enabled, the role of the killer.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.AnalystRole.MenuRoleDesc">Study bodies you report.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.BodyguardRole">Bodyguard</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.BodyguardRole.IntroBlurb">Stand between the killer and the crew.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.BodyguardRole.MedDescription">Stand between the killer and the crew.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.BodyguardRole.TabDescription">When a player near you is attacked, you stop the attack,
+kill the attacker and die with them.</string>
+    <string name="BodyguardWikiDesc">When a player near you is attacked, you stop the attack,
+kill the attacker and die with them.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.BodyguardRole.MenuRoleDesc">Sacrifice yourself to save others.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CelebrityRole">Celebrity</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CelebrityRole.IntroBlurb">Everyone will notice when you fall.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CelebrityRole.MedDescription">Everyone will notice when you fall.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CelebrityRole.TabDescription">When you are killed, the whole crew is told
+with a flash now and a news report at the next meeting.</string>
+    <string name="CelebrityWikiDesc">When you are killed, the whole crew is told
+with a flash now and a news report at the next meeting.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CelebrityRole.MenuRoleDesc">Your death makes the news.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.EmpathRole">Empath</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.EmpathRole.IntroBlurb">Feel what others feel.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.EmpathRole.MedDescription">Feel what others feel.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.EmpathRole.TabDescription">Choose any player from the menu, then sense them from anywhere:
+Guilty if they have killed, Agitated if they are an Impostor, Calm otherwise.
+Whoever kills you is burdened with a longer kill cooldown.</string>
+    <string name="EmpathWikiDesc">Choose any player from the menu, then sense them from anywhere:
+Guilty if they have killed, Agitated if they are an Impostor, Calm otherwise.
+Whoever kills you is burdened with a longer kill cooldown.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.EmpathRole.MenuRoleDesc">Sense who is dangerous.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.PsychicRole">Psychic</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.PsychicRole.IntroBlurb">You see evil in the meeting.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.PsychicRole.MedDescription">You see evil in the meeting.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.PsychicRole.TabDescription">In meetings a few names show up in red.
+At least one of them is truly evil, the rest are random.</string>
+    <string name="PsychicWikiDesc">In meetings a few names show up in red.
+At least one of them is truly evil, the rest are random.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.PsychicRole.MenuRoleDesc">Names glow red in meetings.</string>
+    <string name="launchpad.button.empathChoose">Choose</string>
+    <string name="launchpad.button.empathChoose.WikiDesc">Pick a player from the menu. You can sense them later from any distance.</string>
+    <string name="launchpad.button.empathSense">Sense</string>
+    <string name="launchpad.button.empathSense.WikiDesc">Sense the player you chose: Guilty if they have killed, Agitated if they are an Impostor, Calm otherwise.</string>
+    <string name="launchpad.empath.selected">You chose {name}.</string>
+    <string name="launchpad.empath.result">{name} feels {reading}.</string>
+    <string name="launchpad.empath.guilty">Guilty</string>
+    <string name="launchpad.empath.agitated">Agitated</string>
+    <string name="launchpad.empath.calm">Calm</string>
+    <string name="launchpad.empath.unavailable">Your chosen player is no longer available.</string>
+    <string name="launchpad.empath.burdened">You are burdened: your kill cooldown is longer.</string>
+    <string name="launchpad.celebrity.died">The Celebrity has been killed!</string>
+    <string name="launchpad.celebrity.news">Celebrity News: {name} the Celebrity was killed!</string>
+    <string name="launchpad.analyst.victim">Analyst: {name} was a {role}.</string>
+    <string name="launchpad.analyst.killer">The killer was a {role}.</string>
+    <string name="launchpad.analyst.killerUnknown">The killer could not be determined.</string>
+    <string name="launchpad.options.analyst">Analyst</string>
+    <string name="launchpad.options.analyst.canKnowKiller">Learn The Killer's Role</string>
+    <string name="launchpad.options.bodyguard">Bodyguard</string>
+    <string name="launchpad.options.bodyguard.protectRadius">Protect Radius</string>
+    <string name="launchpad.options.celebrity">Celebrity</string>
+    <string name="launchpad.options.celebrity.impostorsKnow">Impostors Are Told</string>
+    <string name="launchpad.options.celebrity.neutralsKnow">Neutrals Are Told</string>
+    <string name="launchpad.options.celebrity.covenKnows">Coven Is Told</string>
+    <string name="launchpad.options.empath">Empath</string>
+    <string name="launchpad.options.empath.senseCooldown">Sense Cooldown</string>
+    <string name="launchpad.options.empath.burdenMultiplier">Burden Cooldown Multiplier</string>
+    <string name="launchpad.options.psychic">Psychic</string>
+    <string name="launchpad.options.psychic.visionCount">Red Names Shown</string>
+    <string name="launchpad.options.psychic.fresh">New Red Names Every Meeting</string>
+    <string name="launchpad.options.psychic.crewKillingRed">Crewmate Killing Roles Are Red</string>
+    <string name="launchpad.options.psychic.benignRed">Benign Neutrals Are Red</string>
+    <string name="launchpad.options.psychic.evilRed">Evil Neutrals Are Red</string>
+    <string name="launchpad.options.psychic.killingRed">Killing Neutrals Are Red</string>
+    <string name="launchpad.options.psychic.covenRed">Coven Is Red</string>
+    <!-- Batch 2 crewmates ported from TOHO: Bastion, Mechanic, ChiefOfPolice, Jailer, CopyCat -->
+    <string name="LaunchpadRevamped.Roles.Crewmate.BastionRole">Bastion</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.BastionRole.IntroBlurb">Plant bombs in vents.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.BastionRole.MedDescription">Plant bombs in vents.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.BastionRole.TabDescription">Plant bombs next to vents with your ability.
+Anyone but you who enters a bombed vent dies.
+You gain more bombs by finishing tasks.</string>
+    <string name="BastionWikiDesc">Plant bombs next to vents with your ability.
+Anyone but you who enters a bombed vent dies.
+You gain more bombs by finishing tasks.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.BastionRole.MenuRoleDesc">Bombs hidden in vents.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.MechanicRole">Mechanic</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.MechanicRole.IntroBlurb">Fix sabotages in a flash.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.MechanicRole.MedDescription">Fix sabotages in a flash.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.MechanicRole.TabDescription">Open a sabotage panel or flip a light switch
+and it is fixed at once, using up your uses.
+You gain more uses by finishing tasks.</string>
+    <string name="MechanicWikiDesc">Open a sabotage panel or flip a light switch
+and it is fixed at once, using up your uses.
+You gain more uses by finishing tasks.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.MechanicRole.MenuRoleDesc">Instantly fix sabotages.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.ChiefOfPoliceRole">Chief Of Police</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.ChiefOfPoliceRole.IntroBlurb">Recruit a Sheriff.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.ChiefOfPoliceRole.MedDescription">Recruit a Sheriff.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.ChiefOfPoliceRole.TabDescription">Recruit one player into a Sheriff.
+If the recruit is not allowed it fails, or you die,
+depending on the settings.</string>
+    <string name="ChiefOfPoliceWikiDesc">Recruit one player into a Sheriff.
+If the recruit is not allowed it fails, or you die,
+depending on the settings.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.ChiefOfPoliceRole.MenuRoleDesc">Turn someone into a Sheriff.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.JailerRole">Jailer</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.JailerRole.IntroBlurb">Jail a player and execute them.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.JailerRole.MedDescription">Jail a player and execute them.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.JailerRole.TabDescription">Jail one player before a meeting.
+Vote for them in that meeting to have them executed afterwards.
+Executing someone who may not be executed costs you all your executions.</string>
+    <string name="JailerWikiDesc">Jail one player before a meeting.
+Vote for them in that meeting to have them executed afterwards.
+Executing someone who may not be executed costs you all your executions.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.JailerRole.MenuRoleDesc">Jail and execute.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CopyCatRole">CopyCat</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CopyCatRole.IntroBlurb">Copy a Crewmate for a round.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CopyCatRole.MedDescription">Copy a Crewmate for a round.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CopyCatRole.TabDescription">Copy a Crewmate's role until the next meeting ends.
+Then you become a CopyCat again.</string>
+    <string name="CopyCatWikiDesc">Copy a Crewmate's role until the next meeting ends.
+Then you become a CopyCat again.</string>
+    <string name="LaunchpadRevamped.Roles.Crewmate.CopyCatRole.MenuRoleDesc">Copy a role for a round.</string>
+    <string name="launchpad.button.bombVent">Bomb</string>
+    <string name="launchpad.button.bombVent.WikiDesc">Plant a bomb in the nearest vent. Anyone but you who enters it dies.</string>
+    <string name="launchpad.button.jail">Jail</string>
+    <string name="launchpad.button.jail.WikiDesc">Jail the closest player. Vote for them in the next meeting to execute them afterwards.</string>
+    <string name="launchpad.button.recruit">Recruit</string>
+    <string name="launchpad.button.recruit.WikiDesc">Recruit the closest player into a Sheriff. You can do this once.</string>
+    <string name="launchpad.button.copy">Copy</string>
+    <string name="launchpad.button.copy.WikiDesc">Copy the closest Crewmate's role until the next meeting ends.</string>
+    <string name="launchpad.bastion.planted">Bomb planted!</string>
+    <string name="launchpad.bastion.triggered">Someone triggered one of your bombs!</string>
+    <string name="launchpad.bastion.bombed">You entered a bombed vent!</string>
+    <string name="launchpad.mechanic.fixed">Sabotage fixed! Uses left: {uses}</string>
+    <string name="launchpad.jailer.success">Player jailed!</string>
+    <string name="launchpad.jailer.alreadyJailed">You already jailed someone this round.</string>
+    <string name="launchpad.jailer.jailed">You were jailed by the Jailer!</string>
+    <string name="launchpad.jailer.usesLeft">Executions left: {uses}</string>
+    <string name="launchpad.chiefOfPolice.recruited">Recruited a Sheriff!</string>
+    <string name="launchpad.chiefOfPolice.beRecruited">The Chief Of Police made you a Sheriff!</string>
+    <string name="launchpad.chiefOfPolice.failed">The recruit failed.</string>
+    <string name="launchpad.chiefOfPolice.misfire">The recruit backfired!</string>
+    <string name="launchpad.copyCat.copied">You copied the {role} role.</string>
+    <string name="launchpad.copyCat.cannotCopy">That role cannot be copied.</string>
+    <string name="launchpad.options.bastion">Bastion</string>
+    <string name="launchpad.options.bastion.maxBombs">Bombs At Start</string>
+    <string name="launchpad.options.bastion.bombCooldown">Bomb Cooldown</string>
+    <string name="launchpad.options.bastion.clearAfterMeeting">Bombs Are Cleared After Meetings</string>
+    <string name="launchpad.options.bastion.useGainPerTask">Bombs Gained Per Task</string>
+    <string name="launchpad.options.mechanic">Mechanic</string>
+    <string name="launchpad.options.mechanic.skillLimit">Uses At Start</string>
+    <string name="launchpad.options.mechanic.fixesDoors">Fixes Doors</string>
+    <string name="launchpad.options.mechanic.fixesReactors">Fixes Reactors</string>
+    <string name="launchpad.options.mechanic.fixesOxygen">Fixes Oxygen</string>
+    <string name="launchpad.options.mechanic.fixesComms">Fixes Comms</string>
+    <string name="launchpad.options.mechanic.fixesElectrical">Fixes Lights</string>
+    <string name="launchpad.options.mechanic.useGainPerTask">Uses Gained Per Task</string>
+    <string name="launchpad.options.mechanic.reactorCost">Uses Spent On Reactor Or Oxygen</string>
+    <string name="launchpad.options.mechanic.lightsCommsCost">Uses Spent On Lights Or Comms</string>
+    <string name="launchpad.options.chiefOfPolice">Chief Of Police</string>
+    <string name="launchpad.options.chiefOfPolice.recruitCooldown">Recruit Cooldown</string>
+    <string name="launchpad.options.chiefOfPolice.canRecruitImpostor">Can Recruit Impostors</string>
+    <string name="launchpad.options.chiefOfPolice.canRecruitNeutral">Can Recruit Neutrals</string>
+    <string name="launchpad.options.chiefOfPolice.canRecruitCoven">Can Recruit Coven</string>
+    <string name="launchpad.options.chiefOfPolice.canSeePolice">Chief Of Police And Sheriff See Each Other</string>
+    <string name="launchpad.options.chiefOfPolice.preventNonKiller">Only Players Who Can Kill Can Be Recruited</string>
+    <string name="launchpad.options.chiefOfPolice.suicideOnMisfire">Die When The Recruit Is Not Allowed</string>
+    <string name="launchpad.options.jailer">Jailer</string>
+    <string name="launchpad.options.jailer.jailCooldown">Jail Cooldown</string>
+    <string name="launchpad.options.jailer.maxExecutions">Executions</string>
+    <string name="launchpad.options.jailer.benignCanBeExecuted">Benign Neutrals Can Be Executed</string>
+    <string name="launchpad.options.jailer.evilCanBeExecuted">Evil Neutrals Can Be Executed</string>
+    <string name="launchpad.options.jailer.killingCanBeExecuted">Killing Neutrals Can Be Executed</string>
+    <string name="launchpad.options.jailer.covenCanBeExecuted">Coven Can Be Executed</string>
+    <string name="launchpad.options.jailer.crewKillingCanBeExecuted">Crewmate Killing Roles Can Be Executed</string>
+    <string name="launchpad.options.jailer.notifyJailed">Tell The Jailed Player</string>
+    <string name="launchpad.options.copyCat">CopyCat</string>
+    <string name="launchpad.options.copyCat.copyCooldown">Copy Cooldown</string>
+    <string name="launchpad.options.copyCat.copyCrewVariants">Copy Crewmate Versions Of Other Roles</string>
+    <!-- Batch 3 impostors ported from TOHO: Escapist, Morphling, Camouflager, Kidnapper, Trapster, BountyHunter, Chronomancer -->
+    <string name="LaunchpadRevamped.Roles.Impostor.EscapistRole">Escapist</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.EscapistRole.IntroBlurb">Mark a spot, then snap back to it.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.EscapistRole.MedDescription">Mark a spot, then snap back to it.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.EscapistRole.TabDescription">Use the ability once to mark your position.
+Use it again to teleport back to the mark.</string>
+    <string name="EscapistWikiDesc">Use the ability once to mark your position.
+Use it again to teleport back to the mark.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.EscapistRole.MenuRoleDesc">Mark a spot and teleport back.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.MorphlingRole">Morphling</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.MorphlingRole.IntroBlurb">Look like anyone, but only kill while morphed.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.MorphlingRole.MedDescription">Look like anyone, but only kill while morphed.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.MorphlingRole.TabDescription">Pick a player to look like for a while.
+Your kill button only works while you are morphed.</string>
+    <string name="MorphlingWikiDesc">Pick a player to look like for a while.
+Your kill button only works while you are morphed.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.MorphlingRole.MenuRoleDesc">Disguise yourself to kill.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.CamouflagerRole">Camouflager</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.CamouflagerRole.IntroBlurb">Make everyone look the same.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.CamouflagerRole.MedDescription">Make everyone look the same.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.CamouflagerRole.TabDescription">Use your ability to make every player look blank and nameless for a while.
+It ends if you die or a meeting starts.</string>
+    <string name="CamouflagerWikiDesc">Use your ability to make every player look blank and nameless for a while.
+It ends if you die or a meeting starts.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.CamouflagerRole.MenuRoleDesc">Hide everyone's looks.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.KidnapperRole">Kidnapper</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.KidnapperRole.IntroBlurb">Mark a player, pull them to you, kill them.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.KidnapperRole.MedDescription">Mark a player, pull them to you, kill them.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.KidnapperRole.TabDescription">Mark a player, then use Summon to pull them to where you stand and kill them.
+Summon has a limited number of uses. Your normal kill still works.</string>
+    <string name="KidnapperWikiDesc">Mark a player, then use Summon to pull them to where you stand and kill them.
+Summon has a limited number of uses. Your normal kill still works.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.KidnapperRole.MenuRoleDesc">Pull a marked player to you.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.TrapsterRole">Trapster</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.TrapsterRole.IntroBlurb">Your victims' bodies are booby-trapped.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.TrapsterRole.MedDescription">Your victims' bodies are booby-trapped.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.TrapsterRole.TabDescription">Whoever reports a body you killed dies instead, and no meeting starts.
+Your own body is trapped too, if the setting is on.</string>
+    <string name="TrapsterWikiDesc">Whoever reports a body you killed dies instead, and no meeting starts.
+Your own body is trapped too, if the setting is on.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.TrapsterRole.MenuRoleDesc">Booby-trapped bodies.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.BountyHunterRole">Bounty Hunter</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.BountyHunterRole.IntroBlurb">Hunt your target for a short cooldown.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.BountyHunterRole.MedDescription">Hunt your target for a short cooldown.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.BountyHunterRole.TabDescription">You are given a target who changes every so often.
+Killing the target gives a short kill cooldown, killing anyone else a long one.</string>
+    <string name="BountyHunterWikiDesc">You are given a target who changes every so often.
+Killing the target gives a short kill cooldown, killing anyone else a long one.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.BountyHunterRole.MenuRoleDesc">Kill the target quickly.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.ChronomancerRole">Chronomancer</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.ChronomancerRole.IntroBlurb">Charge up, then go on a massacre.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.ChronomancerRole.MedDescription">Charge up, then go on a massacre.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.ChronomancerRole.TabDescription">You charge up over time. When fully charged, your next kill starts a massacre:
+very short kill cooldowns but a smaller view, while the charge drains.</string>
+    <string name="ChronomancerWikiDesc">You charge up over time. When fully charged, your next kill starts a massacre:
+very short kill cooldowns but a smaller view, while the charge drains.</string>
+    <string name="LaunchpadRevamped.Roles.Impostor.ChronomancerRole.MenuRoleDesc">Charge up for a massacre.</string>
+    <string name="launchpad.button.escape">Mark</string>
+    <string name="launchpad.button.escape.WikiDesc">Mark your position. Use it again to teleport back to the mark.</string>
+    <string name="launchpad.button.escapeReturn">Teleport</string>
+    <string name="launchpad.button.morph">Morph</string>
+    <string name="launchpad.button.morph.WikiDesc">Pick a player and look like them for a while. Your kill button only works while morphed.</string>
+    <string name="launchpad.button.camouflage">Camouflage</string>
+    <string name="launchpad.button.camouflage.WikiDesc">Make every player look blank and nameless for a while.</string>
+    <string name="launchpad.button.kidnap">Kidnap</string>
+    <string name="launchpad.button.kidnap.WikiDesc">Mark the closest player. Use Summon to pull them to you and kill them.</string>
+    <string name="launchpad.button.summon">Summon</string>
+    <string name="launchpad.button.summon.WikiDesc">Pull your marked player to where you stand and kill them.</string>
+    <string name="launchpad.button.bountyTarget">Bounty</string>
+    <string name="launchpad.button.bountyTarget.WikiDesc">Shows your current target and points to them. It cannot be pressed.</string>
+    <string name="launchpad.button.charge">Charge</string>
+    <string name="launchpad.button.charge.WikiDesc">Shows how charged you are. When it is full, your next kill starts a massacre. It cannot be pressed.</string>
+    <string name="launchpad.escapist.marked">Position marked!</string>
+    <string name="launchpad.kidnapper.marked">{name} is marked. Use Summon to pull them to you.</string>
+    <string name="launchpad.kidnapper.noTarget">Your marked player is no longer available.</string>
+    <string name="launchpad.trapster.sprung">The body was booby-trapped!</string>
+    <string name="launchpad.camouflager.noReport">You cannot report while everyone is camouflaged.</string>
+    <string name="launchpad.bountyHunter.target">Target</string>
+    <string name="launchpad.chronomancer.massacre">Massacre!</string>
+    <string name="launchpad.chronomancer.massacreLabel">Massacre</string>
+    <string name="launchpad.options.escapist">Escapist</string>
+    <string name="launchpad.options.escapist.escapeCooldown">Cooldown Before Teleporting Back</string>
+    <string name="launchpad.options.morphling">Morphling</string>
+    <string name="launchpad.options.morphling.killCooldown">Kill Cooldown</string>
+    <string name="launchpad.options.morphling.morphCooldown">Morph Cooldown</string>
+    <string name="launchpad.options.morphling.morphDuration">Morph Duration</string>
+    <string name="launchpad.options.camouflager">Camouflager</string>
+    <string name="launchpad.options.camouflager.camouflageCooldown">Camouflage Cooldown</string>
+    <string name="launchpad.options.camouflager.camouflageDuration">Camouflage Duration</string>
+    <string name="launchpad.options.camouflager.disableReport">Disable Reports While Camouflaged</string>
+    <string name="launchpad.options.kidnapper">Kidnapper</string>
+    <string name="launchpad.options.kidnapper.kidnapCooldown">Kidnap Cooldown</string>
+    <string name="launchpad.options.kidnapper.kidnapUses">Summons Per Game</string>
+    <string name="launchpad.options.trapster">Trapster</string>
+    <string name="launchpad.options.trapster.killCooldown">Kill Cooldown</string>
+    <string name="launchpad.options.trapster.trapConsecutiveBodies">Body Of Someone Killed By A Trap Is Trapped Too</string>
+    <string name="launchpad.options.trapster.trapTrapsterBody">Trapster's Own Body Is Trapped</string>
+    <string name="launchpad.options.trapster.trapConsecutiveTrapsterBodies">Body Of Someone Killed By The Trapster's Body Is Trapped Too</string>
+    <string name="launchpad.options.bountyHunter">Bounty Hunter</string>
+    <string name="launchpad.options.bountyHunter.targetChangeTime">Time Until The Target Changes</string>
+    <string name="launchpad.options.bountyHunter.successCooldown">Kill Cooldown After Killing The Target</string>
+    <string name="launchpad.options.bountyHunter.failureCooldown">Kill Cooldown After Killing Someone Else</string>
+    <string name="launchpad.options.bountyHunter.showArrow">Show An Arrow To The Target</string>
+    <string name="launchpad.options.chronomancer">Chronomancer</string>
+    <string name="launchpad.options.chronomancer.chargeTime">Time To Fully Charge</string>
+    <string name="launchpad.options.chronomancer.decreaseTime">Time Per Charge Lost In A Massacre</string>
+    <string name="launchpad.options.chronomancer.visionMultiplier">Vision During A Massacre</string>
 </resources>

@@ -54,4 +54,25 @@ public static class LaunchpadPalette
     public static readonly Color IllusionistColor = new Color32(110, 200, 230, 255);
     public static readonly Color JinxColor = new Color32(190, 70, 170, 255);
     public static readonly Color RadarColor = new Color32(255, 200, 60, 255);
+
+    // Ported from TOHO (crewmate batches 1 and 2)
+    public static readonly Color AnalystColor = new Color32(70, 190, 150, 255);
+    public static readonly Color BodyguardColor = new Color32(120, 144, 156, 255);
+    public static readonly Color CelebrityColor = new Color32(255, 105, 180, 255);
+    public static readonly Color EmpathColor = new Color32(255, 165, 140, 255);
+    public static readonly Color PsychicColor = new Color32(205, 125, 255, 255);
+    public static readonly Color BastionColor = new Color32(205, 133, 63, 255);
+    public static readonly Color MechanicColor = new Color32(100, 149, 237, 255);
+    public static readonly Color ChiefOfPoliceColor = new Color32(30, 80, 200, 255);
+    public static readonly Color JailerColor = new Color32(140, 140, 165, 255);
+    public static readonly Color CopyCatColor = new Color32(255, 200, 130, 255);
+
+    // Ported from TOHO (role batches 1 to 3)
+    public static readonly Color EscapistColor = new Color32(200, 140, 255, 255);
+    public static readonly Color MorphlingColor = new Color32(255, 120, 120, 255);
+    public static readonly Color CamouflagerColor = new Color32(120, 180, 120, 255);
+    public static readonly Color KidnapperColor = new Color32(170, 60, 60, 255);
+    public static readonly Color TrapsterColor = new Color32(230, 120, 60, 255);
+    public static readonly Color BountyHunterColor = new Color32(200, 160, 60, 255);
+    public static readonly Color ChronomancerColor = new Color32(90, 170, 230, 255);
 }

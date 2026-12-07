@@ -1,6 +1,7 @@
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.GameOptions;
+using MiraAPI.Translation;
 
 namespace LaunchpadRevamped.Modifiers.Game.Coven;
 
@@ -8,13 +9,14 @@ namespace LaunchpadRevamped.Modifiers.Game.Coven;
 /// Ported from TOHO (Necroview). In meetings the names of dead players are coloured by the team they were on: red for
 /// Impostor, cyan for Crewmate, grey for Neutral and purple for the Coven. The effect is in ExtraModifierPatches.
 /// </summary>
-public sealed class NecroviewModifier : ExtraModifier
+public sealed class NecroviewModifier : LPModifier
 {
-    protected override string Key => "necroview";
-    protected override string DisplayName => "Necroview";
-    protected override string Description => "In meetings you see the team of every dead player: red Impostor, cyan Crewmate, grey Neutral, purple Coven.";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.necroview");
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraCovenModifierOptions>.Instance.NecroviewChance;
+    public override string GetDescription() => MiraLocaleManager.Get("launchpad.modifier.necroview.TabDescription");
+
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<CovenModifierOptions>.Instance.NecroviewChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsCoven(role);
 }

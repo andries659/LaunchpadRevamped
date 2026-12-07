@@ -2,7 +2,6 @@ using LaunchpadRevamped.Utilities;
 using MiraAPI.Translation;
 using Reactor.Networking.Attributes;
 using UnityEngine;
-using Color = UnityEngine.Color;
 
 namespace LaunchpadRevamped.Networking;
 
@@ -30,14 +29,14 @@ public static class ModifierDefenseRpc
                 Miss => MiraLocaleManager.Get("launchpad.modifier.clumsy.missed", "Your kill missed!"),
                 Dodge => MiraLocaleManager.Get("launchpad.modifier.lucky.dodged", "They dodged your attack!"),
                 _ => MiraLocaleManager.Get("launchpad.modifier.extraLife.used", "They had an extra life!"),
-            }, Color.yellow);
+            }, UnityEngine.Color.yellow);
         }
 
         if (defender && defender.AmOwner && kind != Miss)
         {
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(kind == Dodge
                 ? MiraLocaleManager.Get("launchpad.modifier.lucky.youDodged", "You dodged an attack!")
-                : MiraLocaleManager.Get("launchpad.modifier.extraLife.youUsed", "You lost your extra life!"), Color.green);
+                : MiraLocaleManager.Get("launchpad.modifier.extraLife.youUsed", "You lost your extra life!"), UnityEngine.Color.green);
         }
     }
 }

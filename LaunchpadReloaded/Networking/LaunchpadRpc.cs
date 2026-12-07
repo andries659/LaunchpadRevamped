@@ -33,5 +33,15 @@ public enum LaunchpadRpc : uint
     JinxMark,
     Erase,
     ModifierBlock,
-    KillMissed
+    KillMissed,
+    BastionBomb,
+    BastionDetonate,
+    JailerJail,
+    JailerReset,
+    ChiefRecruit,
+    ChiefResult,
+    CopyCatCopy,
+    MechanicUses,
+    CamouflageSet,
+    TrapsterSpring,
 }

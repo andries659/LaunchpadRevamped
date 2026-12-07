@@ -7,6 +7,7 @@ using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Networking;
+using MiraAPI.Translation;
 using Reactor.Utilities;
 using UnityEngine;
 
@@ -16,15 +17,19 @@ namespace LaunchpadRevamped.Modifiers.Game.Impostor;
 /// Ported from TOHO (Lag). The kill does not happen right away: the host holds it back for a moment and then does it,
 /// as long as both players are still alive and no meeting started in between.
 /// </summary>
-public sealed class LagModifier : ExtraModifier
+public sealed class LagModifier : LPModifier
 {
-    protected override string Key => "lag";
-    protected override string DisplayName => "Lag";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.lag");
 
-    protected override string Description =>
-        $"Your kills happen {OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.LagDelay:0.#}s late.";
+    public override string GetDescription() => MiraLocaleManager.GetParsed(
+        "launchpad.modifier.lag.TabDescription",
+        new Dictionary<string, string>
+        {
+            ["{seconds}"] = OptionGroupSingleton<LagOptions>.Instance.Delay.ToString("0.#"),
+        });
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.LagChance;
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ImpostorModifierOptions>.Instance.LagChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsImpostorTeam(role);
 
@@ -56,7 +61,7 @@ public sealed class LagModifier : ExtraModifier
         @event.Cancel();
         if (Pending.Add(source.PlayerId))
         {
-            Coroutines.Start(CoDelayedKill(source, target, OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.LagDelay));
+            Coroutines.Start(CoDelayedKill(source, target, OptionGroupSingleton<LagOptions>.Instance.Delay));
         }
     }
 

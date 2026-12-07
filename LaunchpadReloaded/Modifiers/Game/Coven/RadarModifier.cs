@@ -2,6 +2,7 @@ using LaunchpadRevamped.Features;
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.GameOptions;
+using MiraAPI.Translation;
 using UnityEngine;
 
 namespace LaunchpadRevamped.Modifiers.Game.Coven;
@@ -9,13 +10,14 @@ namespace LaunchpadRevamped.Modifiers.Game.Coven;
 /// <summary>
 /// Ported from TOHO (Radar). An arrow always points at the closest living player. Only the owner sees it.
 /// </summary>
-public sealed class RadarModifier : ExtraModifier
+public sealed class RadarModifier : LPModifier
 {
-    protected override string Key => "radar";
-    protected override string DisplayName => "Radar";
-    protected override string Description => "An arrow always points at the closest living player.";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.radar");
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraCovenModifierOptions>.Instance.RadarChance;
+    public override string GetDescription() => MiraLocaleManager.Get("launchpad.modifier.radar.TabDescription");
+
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<CovenModifierOptions>.Instance.RadarChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsCoven(role);
 

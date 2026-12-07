@@ -46,6 +46,23 @@ public static class RoleCredits
     private static readonly Dictionary<Type, RoleCredit> Credits = new()
     {
         // Crewmate
+        [typeof(EscapistRole)] = new(Toho, Andries),
+        [typeof(MorphlingRole)] = new(Toho, Andries),
+        [typeof(CamouflagerRole)] = new(Toho, Andries),
+        [typeof(KidnapperRole)] = new(Toho, Andries),
+        [typeof(TrapsterRole)] = new(Toho, Andries),
+        [typeof(BountyHunterRole)] = new(Toho, Andries),
+        [typeof(ChronomancerRole)] = new(Toho, Andries),
+        [typeof(AnalystRole)] = new(Toho, Andries),
+        [typeof(BodyguardRole)] = new(Toho, Andries),
+        [typeof(CelebrityRole)] = new(Toho, Andries),
+        [typeof(EmpathRole)] = new(".angel24.", Andries),
+        [typeof(PsychicRole)] = new(Toho, Andries),
+        [typeof(BastionRole)] = new(Toho, Andries),
+        [typeof(MechanicRole)] = new(Toho, Andries),
+        [typeof(ChiefOfPoliceRole)] = new(Toho, Andries),
+        [typeof(JailerRole)] = new(Toho, Andries),
+        [typeof(CopyCatRole)] = new(Toho, Andries),
         [typeof(CaptainRole)] = new(null, XtraCube),
         [typeof(CoronerRole)] = new(null, Angxl),
         [typeof(GamblerRole)] = new(null, Angxl),

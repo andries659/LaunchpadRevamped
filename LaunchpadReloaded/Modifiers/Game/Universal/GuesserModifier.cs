@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Options.Modifiers.Universal;
 using MiraAPI.GameOptions;
@@ -15,10 +16,10 @@ public sealed class GuesserModifier : LPModifier
 
     public override string GetDescription() => MiraLocaleManager.GetParsed(
         "launchpad.modifier.guesser.TabDescription",
-        new[]
+        new Dictionary<string, string>
         {
-            ("{guesses}", ((int)OptionGroupSingleton<GuesserOptions>.Instance.MaxGuessesPerGame).ToString()),
-            ("{perMeeting}", ((int)OptionGroupSingleton<GuesserOptions>.Instance.MaxGuessesPerMeeting).ToString()),
+            ["{guesses}"] = ((int)OptionGroupSingleton<GuesserOptions>.Instance.MaxGuessesPerGame).ToString(),
+            ["{perMeeting}"] = ((int)OptionGroupSingleton<GuesserOptions>.Instance.MaxGuessesPerMeeting).ToString(),
         });
 
     public override int GetAssignmentChance() =>

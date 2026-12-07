@@ -1,24 +1,30 @@
+using System.Collections.Generic;
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
+using MiraAPI.Translation;
 
 namespace LaunchpadRevamped.Modifiers.Game.Impostor;
 
 /// <summary>
 /// Ported from TOHO (Quota). The Impostor only wins with the team if they made enough kills.
 /// </summary>
-public sealed class QuotaModifier : ExtraModifier
+public sealed class QuotaModifier : LPModifier
 {
-    protected override string Key => "quota";
-    protected override string DisplayName => "Quota";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.quota");
 
-    protected override string Description =>
-        $"You must kill {(int)OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.QuotaKills} player(s) to win with your team. Without them you lose.";
+    public override string GetDescription() => MiraLocaleManager.GetParsed(
+        "launchpad.modifier.quota.TabDescription",
+        new Dictionary<string, string>
+        {
+            ["{kills}"] = ((int)OptionGroupSingleton<QuotaOptions>.Instance.Kills).ToString(),
+        });
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.QuotaChance;
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ImpostorModifierOptions>.Instance.QuotaChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsImpostorTeam(role);
 
@@ -37,6 +43,6 @@ public sealed class QuotaModifier : ExtraModifier
     // Returning null keeps the normal win condition, false takes the win away.
     public override bool? DidWin(GameOverReason reason)
     {
-        return Kills >= (int)OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.QuotaKills ? null : false;
+        return Kills >= (int)OptionGroupSingleton<QuotaOptions>.Instance.Kills ? null : false;
     }
 }

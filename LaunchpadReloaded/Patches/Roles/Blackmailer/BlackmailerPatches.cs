@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using LaunchpadRevamped.Features;
 using LaunchpadRevamped.Networking;
@@ -72,7 +73,7 @@ public static class BlackmailerEvents
         if (AmongUsClient.Instance.AmHost && names.Count > 0)
         {
             RpcWelcomeMessage.Broadcast(MiraLocaleManager.GetParsed("launchpad.blackmailer.announce",
-                new[] { ("{players}", string.Join(", ", names)) }));
+                new Dictionary<string, string> { ["{players}"] = string.Join(", ", names) }));
         }
     }
 }

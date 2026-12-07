@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using MiraAPI.Translation;
 using AmongUs.GameOptions;
@@ -22,7 +23,7 @@ public class ExecutionerRole(System.IntPtr ptr) : RoleBehaviour(ptr), INeutralRo
 {
     public string RoleDescription => MiraLocaleManager.GetParsed(
         "LaunchpadRevamped.Roles.Neutral.ExecutionerRole.IntroBlurb",
-        new[] { ("{target}", target ? target!.Data.PlayerName : MiraLocaleManager.Get("launchpad.role.executioner.noTarget")) });
+        new Dictionary<string, string> { ["{target}"] = target ? target!.Data.PlayerName : MiraLocaleManager.Get("launchpad.role.executioner.noTarget") });
     public string RoleLongDescription => RoleDescription;
     public Color RoleColor => LaunchpadPalette.ExecutionerColor;
     public RoleOptionsGroup RoleOptionsGroup => LaunchpadRoleGroups.NeutralEvil;

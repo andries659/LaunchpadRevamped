@@ -1,19 +1,21 @@
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.GameOptions;
+using MiraAPI.Translation;
 
 namespace LaunchpadRevamped.Modifiers.Game.Impostor;
 
 /// <summary>
 /// Ported from TOHO (Circumvent). A downside for balance: the Impostor can no longer use vents.
 /// </summary>
-public sealed class CircumventModifier : ExtraModifier
+public sealed class CircumventModifier : LPModifier
 {
-    protected override string Key => "circumvent";
-    protected override string DisplayName => "Circumvent";
-    protected override string Description => "You can no longer use vents.";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.circumvent");
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.CircumventChance;
+    public override string GetDescription() => MiraLocaleManager.Get("launchpad.modifier.circumvent.TabDescription");
+
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ImpostorModifierOptions>.Instance.CircumventChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsImpostorTeam(role);
 

@@ -16,8 +16,9 @@ namespace LaunchpadRevamped.Patches.Roles.Eraser;
 
 /// <summary>
 /// Meeting UI of the Eraser: a third button next to the green confirm and red cancel buttons of a player row. It is
-/// cloned from the confirm button, lives in the same button group (so it appears and disappears together with them
-/// when a player is selected) and sits to the left of the confirm button.
+/// cloned from the confirm button, so it keeps the confirm button's box, collider, hover glow and button group (it
+/// appears and disappears together with them). The box is tinted red, the hover glow is changed from green to red,
+/// the check mark is hidden and LaunchpadAssets.EraseButton is drawn on top. It sits to the left of the confirm button.
 ///
 /// The button is available for every player, even ones that cannot be erased, so it never gives away who is a
 /// Neutral or Coven.
@@ -25,8 +26,11 @@ namespace LaunchpadRevamped.Patches.Roles.Eraser;
 [HarmonyPatch(typeof(MeetingHud))]
 public static class EraserMeetingPatches
 {
-    // Tint of the button's box, so it can't be mistaken for the green confirm button. Tweak to taste.
-    private static readonly Color BoxTint = new(0.65f, 0.55f, 1f);
+    // Tint of the button's box. Tweak to taste.
+    private static readonly Color BoxColor = new(0.8f, 0.1f, 0.1f);
+
+    // Color of the glow the button gets while the mouse is over it (the confirm button's is green). Tweak to taste.
+    private static readonly Color HoverGlowColor = new(1f, 0.15f, 0.15f);
 
     // How much of the box the icon fills (0.7 = 70%). Tweak to taste.
     private const float IconFill = 0.7f;
@@ -128,12 +132,12 @@ public static class EraserMeetingPatches
         go.transform.localRotation = confirm.localRotation;
         go.transform.localScale = confirm.localScale;
 
-        // The box keeps its look (tinted). Every other renderer on the clone (the check mark) is hidden and
-        // replaced by our own icon child, so LaunchpadAssets.EraseButton is always what gets drawn.
+        // The box (the renderer on the button itself) stays and is tinted red. Every other renderer on the clone
+        // (the green check mark) is hidden and replaced by our own icon child.
         var root = go.GetComponent<SpriteRenderer>();
         if (root)
         {
-            root.color = BoxTint;
+            root.color = BoxColor;
         }
 
         foreach (var renderer in go.GetComponentsInChildren<SpriteRenderer>(true))
@@ -142,6 +146,13 @@ public static class EraserMeetingPatches
             {
                 renderer.enabled = false;
             }
+        }
+
+        // The glow the confirm button gets on hover is driven by its ButtonRolloverHandler. Make it red.
+        var rollover = go.GetComponent<ButtonRolloverHandler>();
+        if (rollover)
+        {
+            rollover.OverColor = HoverGlowColor;
         }
 
         var iconObject = new GameObject("EraseIcon");

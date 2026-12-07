@@ -10,6 +10,12 @@ namespace LaunchpadRevamped.Utilities;
 /// </summary>
 public static class AbilityUtils
 {
+    /// <summary>The name a role is shown with (custom roles use their own name).</summary>
+    public static string RoleDisplayName(RoleBehaviour role)
+    {
+        return role is MiraAPI.Roles.ICustomRole custom ? custom.RoleName : role.NiceName;
+    }
+
     // Vanilla kill distances for the Short / Medium / Long setting.
     private static readonly float[] KillDistances = [1f, 1.8f, 2.5f];
 

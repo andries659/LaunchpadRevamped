@@ -6,6 +6,7 @@ using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
+using MiraAPI.Translation;
 
 namespace LaunchpadRevamped.Modifiers.Game.Coven;
 
@@ -13,13 +14,14 @@ namespace LaunchpadRevamped.Modifiers.Game.Coven;
 /// Ported from TOHO (Stubborn). The Eraser cannot erase your role or modifiers. The Eraser's list of players to erase is
 /// cleaned before the Eraser's own handler uses it (lower priority runs first).
 /// </summary>
-public sealed class StubbornModifier : ExtraModifier
+public sealed class StubbornModifier : LPModifier
 {
-    protected override string Key => "stubborn";
-    protected override string DisplayName => "Stubborn";
-    protected override string Description => "The Eraser cannot erase your role or your modifiers.";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.stubborn");
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraCovenModifierOptions>.Instance.StubbornChance;
+    public override string GetDescription() => MiraLocaleManager.Get("launchpad.modifier.stubborn.TabDescription");
+
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<CovenModifierOptions>.Instance.StubbornChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsCoven(role);
 

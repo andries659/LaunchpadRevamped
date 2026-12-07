@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using LaunchpadRevamped.Options.Roles.Impostor;
 using LaunchpadRevamped.Roles.Impostor;
 using LaunchpadRevamped.Utilities;
@@ -66,7 +67,7 @@ public static class EraserRpc
     {
         if (eraser.AmOwner)
         {
-            RpcWelcomeMessage.ShowLocal(MiraLocaleManager.GetParsed(key, new[] { ("{player}", target.Data.PlayerName) }));
+            RpcWelcomeMessage.ShowLocal(MiraLocaleManager.GetParsed(key, new Dictionary<string, string> { ["{player}"] = target.Data.PlayerName }));
         }
     }
 }

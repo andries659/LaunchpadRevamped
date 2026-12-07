@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
@@ -5,34 +6,39 @@ using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
-using UnityEngine;
+using MiraAPI.Translation;
 
 namespace LaunchpadRevamped.Modifiers.Game.Impostor;
 
 /// <summary>
 /// Ported from TOHO (Last Impostor). Given automatically by the host to the last living Impostor when the game started
-/// with more than one. It lowers the kill cooldown (see ExtraModifierPatches). It is never handed out by the normal
-/// modifier assignment.
+/// with more than one, with the chance set in the Impostor modifier options (rolled once per game). It lowers the kill
+/// cooldown (see ExtraModifierPatches). It is never handed out by the normal modifier assignment at the start of the game.
 /// </summary>
-public sealed class LastImpostorModifier : ExtraModifier
+public sealed class LastImpostorModifier : LPModifier
 {
-    protected override string Key => "lastImpostor";
-    protected override string DisplayName => "Last Impostor";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.lastImpostor");
 
-    protected override string Description =>
-        $"You are the last Impostor. Your kill cooldown is {OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.LastImpostorReduction:0}% shorter.";
+    public override string GetDescription() => MiraLocaleManager.GetParsed(
+        "launchpad.modifier.lastImpostor.TabDescription",
+        new Dictionary<string, string>
+        {
+            ["{percent}"] = OptionGroupSingleton<LastImpostorOptions>.Instance.Reduction.ToString("0"),
+        });
 
-    public override int GetAssignmentChance() => 0;
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ImpostorModifierOptions>.Instance.LastImpostorChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => false;
 
     private static int _startingImpostors;
+    private static bool _rolled;
 
     public override void OnActivate()
     {
         if (Player && Player.AmOwner)
         {
-            var reduction = OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.LastImpostorReduction;
+            var reduction = OptionGroupSingleton<LastImpostorOptions>.Instance.Reduction;
             Player.SetKillTimer(Player.killTimer * (1f - reduction / 100f));
         }
     }
@@ -43,6 +49,7 @@ public sealed class LastImpostorModifier : ExtraModifier
         if (@event.TriggeredByIntro)
         {
             _startingImpostors = ModifierHelpers.AliveImpostorTeam().Length;
+            _rolled = false;
             return;
         }
 
@@ -57,8 +64,8 @@ public sealed class LastImpostorModifier : ExtraModifier
 
     private static void CheckForLastImpostor()
     {
-        if (!AmongUsClient.Instance.AmHost || !OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.LastImpostorEnabled
-            || _startingImpostors < 2)
+        var chance = OptionGroupSingleton<ImpostorModifierOptions>.Instance.LastImpostorChance;
+        if (!AmongUsClient.Instance.AmHost || chance <= 0f || _rolled || _startingImpostors < 2)
         {
             return;
         }
@@ -69,6 +76,11 @@ public sealed class LastImpostorModifier : ExtraModifier
             return;
         }
 
-        alive[0].RpcAddModifier<LastImpostorModifier>();
+        // One roll per game, the moment a single Impostor is left.
+        _rolled = true;
+        if (UnityEngine.Random.value * 100f < chance)
+        {
+            alive[0].RpcAddModifier<LastImpostorModifier>();
+        }
     }
 }

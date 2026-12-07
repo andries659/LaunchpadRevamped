@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using LaunchpadRevamped.Networking;
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
@@ -5,6 +6,7 @@ using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
+using MiraAPI.Translation;
 
 namespace LaunchpadRevamped.Modifiers.Game.Impostor;
 
@@ -12,15 +14,19 @@ namespace LaunchpadRevamped.Modifiers.Game.Impostor;
 /// Ported from TOHO (Clumsy). A kill has a chance to miss: the target is untouched and the cooldown starts over.
 /// The host decides, like every other kill protection.
 /// </summary>
-public sealed class ClumsyModifier : ExtraModifier
+public sealed class ClumsyModifier : LPModifier
 {
-    protected override string Key => "clumsy";
-    protected override string DisplayName => "Clumsy";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.clumsy");
 
-    protected override string Description =>
-        $"Each kill has a {OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.ClumsyMissChance:0}% chance to miss. A miss resets your kill cooldown.";
+    public override string GetDescription() => MiraLocaleManager.GetParsed(
+        "launchpad.modifier.clumsy.TabDescription",
+        new Dictionary<string, string>
+        {
+            ["{chance}"] = OptionGroupSingleton<ClumsyOptions>.Instance.MissChance.ToString("0"),
+        });
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.ClumsyChance;
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ImpostorModifierOptions>.Instance.ClumsyChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsImpostorTeam(role);
 
@@ -39,7 +45,7 @@ public sealed class ClumsyModifier : ExtraModifier
             return;
         }
 
-        if (UnityEngine.Random.value * 100f >= OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.ClumsyMissChance)
+        if (UnityEngine.Random.value * 100f >= OptionGroupSingleton<ClumsyOptions>.Instance.MissChance)
         {
             return;
         }

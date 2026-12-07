@@ -1,6 +1,7 @@
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.GameOptions;
+using MiraAPI.Translation;
 
 namespace LaunchpadRevamped.Modifiers.Game.Coven;
 
@@ -8,13 +9,14 @@ namespace LaunchpadRevamped.Modifiers.Game.Coven;
 /// Ported from TOHO (Loyal). You cannot be recruited or turned: the Vampire's bite and the Puppeteer's control fail on you.
 /// The checks are in ExtraModifierPatches.
 /// </summary>
-public sealed class LoyalModifier : ExtraModifier
+public sealed class LoyalModifier : LPModifier
 {
-    protected override string Key => "loyal";
-    protected override string DisplayName => "Loyal";
-    protected override string Description => "You cannot be turned. The Vampire's bite and the Puppeteer's control do nothing to you.";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.loyal");
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraCovenModifierOptions>.Instance.LoyalChance;
+    public override string GetDescription() => MiraLocaleManager.Get("launchpad.modifier.loyal.TabDescription");
+
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<CovenModifierOptions>.Instance.LoyalChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsCoven(role);
 }

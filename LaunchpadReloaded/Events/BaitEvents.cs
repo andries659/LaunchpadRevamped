@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Collections;
 using System.Linq;
 using LaunchpadRevamped.Features;
@@ -59,7 +60,7 @@ public static class BaitEvents
         if (delay > MinimumDelay && options.NotifyKiller)
         {
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-                MiraLocaleManager.GetParsed("launchpad.modifier.bait.notify", new[] { ("{seconds}", ((int)delay).ToString()) }),
+                MiraLocaleManager.GetParsed("launchpad.modifier.bait.notify", new Dictionary<string, string> { ["{seconds}"] = ((int)delay).ToString() }),
                 LaunchpadPalette.BaitColor);
         }
 
@@ -108,6 +109,6 @@ public static class BaitEvents
         }
 
         RpcWelcomeMessage.Broadcast(MiraLocaleManager.GetParsed("launchpad.modifier.bait.aliveList",
-            new[] { ("{players}", string.Join(", ", names)) }));
+            new Dictionary<string, string> { ["{players}"] = string.Join(", ", names) }));
     }
 }

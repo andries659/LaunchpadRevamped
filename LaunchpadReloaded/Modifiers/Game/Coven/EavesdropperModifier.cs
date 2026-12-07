@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using LaunchpadRevamped.Networking;
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
@@ -6,6 +7,7 @@ using MiraAPI.Events.Vanilla.Meeting;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Roles;
+using MiraAPI.Translation;
 
 namespace LaunchpadRevamped.Modifiers.Game.Coven;
 
@@ -13,15 +15,19 @@ namespace LaunchpadRevamped.Modifiers.Game.Coven;
 /// Ported from TOHO (Eavesdropper / Sleuth). When a meeting starts because a body was reported, you have a chance to learn
 /// the role of the dead player. Only your own client shows the message.
 /// </summary>
-public sealed class EavesdropperModifier : ExtraModifier
+public sealed class EavesdropperModifier : LPModifier
 {
-    protected override string Key => "eavesdropper";
-    protected override string DisplayName => "Eavesdropper";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.eavesdropper");
 
-    protected override string Description =>
-        $"When a body is reported you have a {OptionGroupSingleton<ExtraCovenModifierOptions>.Instance.EavesdropperRevealChance:0}% chance to learn the dead player's role.";
+    public override string GetDescription() => MiraLocaleManager.GetParsed(
+        "launchpad.modifier.eavesdropper.TabDescription",
+        new Dictionary<string, string>
+        {
+            ["{chance}"] = OptionGroupSingleton<EavesdropperOptions>.Instance.RevealChance.ToString("0"),
+        });
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraCovenModifierOptions>.Instance.EavesdropperChance;
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<CovenModifierOptions>.Instance.EavesdropperChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsCoven(role);
 
@@ -40,13 +46,15 @@ public sealed class EavesdropperModifier : ExtraModifier
             return;
         }
 
-        if (UnityEngine.Random.value * 100f >= OptionGroupSingleton<ExtraCovenModifierOptions>.Instance.EavesdropperRevealChance)
+        if (UnityEngine.Random.value * 100f >= OptionGroupSingleton<EavesdropperOptions>.Instance.RevealChance)
         {
             return;
         }
 
         var role = body.Role;
         var roleName = role is ICustomRole custom ? custom.RoleName : role.NiceName;
-        RpcWelcomeMessage.ShowLocal($"You overheard it: {body.PlayerName} was a {roleName}.");
+        RpcWelcomeMessage.ShowLocal(MiraLocaleManager.GetParsed(
+            "launchpad.modifier.eavesdropper.learned",
+            new Dictionary<string, string> { ["{player}"] = body.PlayerName, ["{role}"] = roleName }));
     }
 }

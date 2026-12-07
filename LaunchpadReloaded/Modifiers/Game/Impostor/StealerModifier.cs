@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 using LaunchpadRevamped.Options.Modifiers;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
+using MiraAPI.Translation;
 using MiraAPI.Utilities;
 using UnityEngine;
 
@@ -13,15 +15,19 @@ namespace LaunchpadRevamped.Modifiers.Game.Impostor;
 /// Ported from TOHO (Stealer). Every kill earns extra votes for the next meetings, added the same way the Mayor
 /// modifier adds its votes. Kills are counted on every client, so everyone agrees on the number.
 /// </summary>
-public sealed class StealerModifier : ExtraModifier
+public sealed class StealerModifier : LPModifier
 {
-    protected override string Key => "stealer";
-    protected override string DisplayName => "Stealer";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.stealer");
 
-    protected override string Description =>
-        $"Every kill gives you {OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.StealerVotesPerKill:0.#} extra vote(s) in meetings (rounded down).";
+    public override string GetDescription() => MiraLocaleManager.GetParsed(
+        "launchpad.modifier.stealer.TabDescription",
+        new Dictionary<string, string>
+        {
+            ["{votes}"] = OptionGroupSingleton<StealerOptions>.Instance.VotesPerKill.ToString("0.#"),
+        });
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.StealerChance;
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ImpostorModifierOptions>.Instance.StealerChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsImpostorTeam(role);
 
@@ -39,7 +45,7 @@ public sealed class StealerModifier : ExtraModifier
 
     public override void OnMeetingStart()
     {
-        var extra = Mathf.FloorToInt(Kills * OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance.StealerVotesPerKill);
+        var extra = Mathf.FloorToInt(Kills * OptionGroupSingleton<StealerOptions>.Instance.VotesPerKill);
         if (extra <= 0)
         {
             return;

@@ -13,6 +13,7 @@ using LaunchpadRevamped.Utilities;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
 using MiraAPI.Networking;
+using MiraAPI.Translation;
 using UnityEngine;
 
 namespace LaunchpadRevamped.Patches.Modifiers;
@@ -33,28 +34,26 @@ public static class ExtraKillTimerPatch
             return;
         }
 
-        var impostor = OptionGroupSingleton<ExtraImpostorModifierOptions>.Instance;
-        var neutral = OptionGroupSingleton<ExtraNeutralModifierOptions>.Instance;
         var time = __0;
 
         if (__instance.HasModifier<MareModifier>() && ModifierHelpers.IsLightsOut())
         {
-            time = Mathf.Min(time, impostor.MareKillCooldown);
+            time = Mathf.Min(time, OptionGroupSingleton<MareOptions>.Instance.KillCooldown);
         }
 
         if (__instance.HasModifier<LastImpostorModifier>())
         {
-            time *= 1f - impostor.LastImpostorReduction / 100f;
+            time *= 1f - OptionGroupSingleton<LastImpostorOptions>.Instance.Reduction / 100f;
         }
 
         if (__instance.HasModifier<OverclockedModifier>())
         {
-            time *= 1f - neutral.OverclockedReduction / 100f;
+            time *= 1f - OptionGroupSingleton<OverclockedOptions>.Instance.Reduction / 100f;
         }
 
         if (__instance.HasModifier<UnderclockedModifier>())
         {
-            time *= 1f + neutral.UnderclockedIncrease / 100f;
+            time *= 1f + OptionGroupSingleton<UnderclockedOptions>.Instance.Increase / 100f;
         }
 
         __0 = time;
@@ -208,15 +207,15 @@ public static class ChronosPatch
             return;
         }
 
-        var options = OptionGroupSingleton<ExtraNeutralModifierOptions>.Instance;
+        var options = OptionGroupSingleton<ChronosOptions>.Instance;
         if (caller!.HasModifier<ChronosModifier>())
         {
-            __instance.discussionTimer += discussion * options.ChronosCut / 100f;
+            __instance.discussionTimer += discussion * options.Cut / 100f;
         }
         else if (PlayerControl.AllPlayerControls.ToArray().Any(player =>
                      player && player.Data && !player.Data.IsDead && player.HasModifier<ChronosModifier>()))
         {
-            __instance.discussionTimer -= options.ChronosExtend;
+            __instance.discussionTimer -= options.Extend;
         }
     }
 }
@@ -231,7 +230,11 @@ internal static class LoyalCheck
             return false;
         }
 
-        MiraAPI.Utilities.Helpers.CreateAndShowNotification($"{target.Data.PlayerName} is loyal and cannot be turned!", LaunchpadPalette.CovenColor);
+        MiraAPI.Utilities.Helpers.CreateAndShowNotification(
+            MiraLocaleManager.GetParsed(
+                "launchpad.modifier.loyal.resisted",
+                new Dictionary<string, string> { ["{player}"] = target.Data.PlayerName }),
+            LaunchpadPalette.CovenColor);
         return true;
     }
 }

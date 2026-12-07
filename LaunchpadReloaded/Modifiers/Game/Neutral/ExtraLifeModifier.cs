@@ -5,19 +5,21 @@ using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using MiraAPI.Modifiers;
+using MiraAPI.Translation;
 
 namespace LaunchpadRevamped.Modifiers.Game.Neutral;
 
 /// <summary>
 /// Ported from TOHO (Extra Life). The first attack that would kill you fails, then the modifier is gone.
 /// </summary>
-public sealed class ExtraLifeModifier : ExtraModifier
+public sealed class ExtraLifeModifier : LPModifier
 {
-    protected override string Key => "extraLife";
-    protected override string DisplayName => "Extra Life";
-    protected override string Description => "The first time someone tries to kill you, you survive.";
+    public override string ModifierName => MiraLocaleManager.Get("launchpad.modifier.extraLife");
 
-    public override int GetAssignmentChance() => (int)OptionGroupSingleton<ExtraNeutralModifierOptions>.Instance.ExtraLifeChance;
+    public override string GetDescription() => MiraLocaleManager.Get("launchpad.modifier.extraLife.TabDescription");
+
+    public override int GetAssignmentChance() => (int)OptionGroupSingleton<NeutralModifierOptions>.Instance.ExtraLifeChance;
+    public override int GetAmountPerGame() => 1;
 
     public override bool IsModifierValidOn(RoleBehaviour role) => base.IsModifierValidOn(role) && RoleTeamChecks.IsNeutral(role);
 
