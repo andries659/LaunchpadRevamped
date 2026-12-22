@@ -42,10 +42,7 @@ public static class CelebrityUtilities
 
     private static void ShowNews(string name)
     {
-        RpcWelcomeMessage.ShowLocal(MiraLocaleManager.GetParsed("launchpad.celebrity.news", new Dictionary<string, string>
-        {
-            ["{name}"] = name,
-        }));
+        RpcWelcomeMessage.ShowLocal(LocaleFormat.Parsed("launchpad.celebrity.news", ("{name}", name)));
     }
 
     [RegisterEvent]

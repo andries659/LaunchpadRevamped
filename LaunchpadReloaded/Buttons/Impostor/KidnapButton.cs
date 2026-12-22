@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using LaunchpadRevamped.Features;
 using LaunchpadRevamped.Options.Roles.Impostor;
 using LaunchpadRevamped.Roles.Impostor;
@@ -47,13 +46,7 @@ public class KidnapButton : BaseLaunchpadButton<PlayerControl>
 
         KidnapperUtilities.Marked = Target.PlayerId;
         MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-            MiraLocaleManager.GetParsed(
-                "launchpad.kidnapper.marked",
-                new Dictionary<string, string>
-                {
-                    { "{name}", Target.Data.PlayerName }
-                }),
-            LaunchpadPalette.KidnapperColor);
+            LocaleFormat.Parsed("launchpad.kidnapper.marked", ("{name}", Target.Data.PlayerName)), LaunchpadPalette.KidnapperColor);
         ResetTarget();
     }
 }

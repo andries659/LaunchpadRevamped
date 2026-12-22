@@ -7,7 +7,6 @@ using MiraAPI.Keybinds;
 using MiraAPI.Translation;
 using MiraAPI.Utilities.Assets;
 using UnityEngine;
-using System.Collections.Generic;
 
 namespace LaunchpadRevamped.Buttons.Crewmate;
 
@@ -40,10 +39,7 @@ public class EmpathSenseButton : BaseLaunchpadButton
             return;
         }
 
-        EmpathUtilities.Notify(MiraLocaleManager.GetParsed("launchpad.empath.result", new Dictionary<string, string>
-        {
-            ["{name}"] = sensed.Data.PlayerName,
-            ["{reading}"] = EmpathUtilities.Reading(sensed),
-        }));
+        EmpathUtilities.Notify(LocaleFormat.Parsed("launchpad.empath.result", ("{name}", sensed.Data.PlayerName),
+            ("{reading}", EmpathUtilities.Reading(sensed))));
     }
 }

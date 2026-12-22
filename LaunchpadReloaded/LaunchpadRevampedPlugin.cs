@@ -21,6 +21,7 @@ namespace LaunchpadRevamped;
 [BepInProcess("Among Us.exe")]
 [BepInDependency(ReactorPlugin.Id)]
 [BepInDependency(MiraApiPlugin.Id)]
+[BepInDependency(AchievementsAPI.AchievementsAPIPlugin.Id)]
 [BepInDependency(CrowdedModPatch.CrowdedId, BepInDependency.DependencyFlags.SoftDependency)]
 [ReactorModFlags(ModFlags.RequireOnAllClients)]
 public partial class LaunchpadRevampedPlugin : BasePlugin, IMiraPlugin

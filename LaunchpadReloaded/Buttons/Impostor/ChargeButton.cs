@@ -22,6 +22,11 @@ public class ChargeButton : BaseLaunchpadButton
 
     public override bool CanUse() => false;
 
+    protected override void OnClick()
+    {
+        // Nothing to do: this button only shows information and is never usable.
+    }
+
     private int _shownPercent = -1;
     private bool _shownMassacre;
 
@@ -42,10 +47,5 @@ public class ChargeButton : BaseLaunchpadButton
             ? MiraLocaleManager.Get("launchpad.chronomancer.massacreLabel", "Massacre")
             : MiraLocaleManager.Get(Name, "Charge");
         OverrideName($"{label} {percent}%".ToUpperInvariant());
-    }
-
-    protected override void OnClick()
-    {
-        // TODO: Implement button action
     }
 }

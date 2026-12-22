@@ -46,6 +46,21 @@ public static class RoleCredits
     private static readonly Dictionary<Type, RoleCredit> Credits = new()
     {
         // Crewmate
+        [typeof(WitchDoctorRole)] = new(Toho, Andries),
+        [typeof(ConjurerRole)] = new(Toho, Andries),
+        [typeof(HarvesterRole)] = new(Toho, Andries),
+        [typeof(PotionMasterRole)] = new(Toho, Andries),
+        [typeof(VoodooMasterRole)] = new(Toho, Andries),
+        [typeof(SchrodingersCatRole)] = new(Toho, Andries),
+        [typeof(ShroudRole)] = new(Toho, Andries),
+        [typeof(GlitchRole)] = new(Toho, Andries),
+        [typeof(PelicanRole)] = new(Toho, Andries),
+        [typeof(DodoBirdRole)] = new(Toho, Andries),
+        [typeof(AssassinRole)] = new(Toho, Andries),
+        [typeof(BeholderRole)] = new(Toho, Andries),
+        [typeof(AmnesiacRole)] = new(Toho, Andries),
+        [typeof(VultureRole)] = new(Toho, Andries),
+        [typeof(LawyerRole)] = new(Toho, Andries),
         [typeof(EscapistRole)] = new(Toho, Andries),
         [typeof(MorphlingRole)] = new(Toho, Andries),
         [typeof(CamouflagerRole)] = new(Toho, Andries),

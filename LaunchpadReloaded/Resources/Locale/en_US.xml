@@ -1177,4 +1177,280 @@ very short kill cooldowns but a smaller view, while the charge drains.</string>
     <string name="launchpad.options.chronomancer.chargeTime">Time To Fully Charge</string>
     <string name="launchpad.options.chronomancer.decreaseTime">Time Per Charge Lost In A Massacre</string>
     <string name="launchpad.options.chronomancer.visionMultiplier">Vision During A Massacre</string>
+    <!-- Batch 4 neutrals ported from TOHO: DodoBird, Assassin, Beholder, Amnesiac, Vulture, Lawyer -->
+    <string name="LaunchpadRevamped.Roles.Neutral.DodoBirdRole">Dodo Bird</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.DodoBirdRole.IntroBlurb">Win with whoever kills you.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.DodoBirdRole.MedDescription">Win with whoever kills you.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.DodoBirdRole.TabDescription">You have no abilities. If the player who kills you wins, you win too.</string>
+    <string name="DodoBirdWikiDesc">You have no abilities. If the player who kills you wins, you win too.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.DodoBirdRole.MenuRoleDesc">Win with your killer.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AssassinRole">Assassin</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AssassinRole.IntroBlurb">Your first kill chooses your side.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AssassinRole.MedDescription">Your first kill chooses your side.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AssassinRole.TabDescription">Kill with your button. Your first kill decides your side:
+kill a Crewmate and you become an Impostor,
+kill an Impostor and you become a Sheriff,
+kill a Neutral and you stay a Neutral killer.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="AssassinWikiDesc">Kill with your button. Your first kill decides your side:
+kill a Crewmate and you become an Impostor,
+kill an Impostor and you become a Sheriff,
+kill a Neutral and you stay a Neutral killer.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AssassinRole.MenuRoleDesc">Choose your side by killing.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.BeholderRole">Beholder</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.BeholderRole.IntroBlurb">Fire rays, or kill, once per round.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.BeholderRole.MedDescription">Fire rays, or kill, once per round.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.BeholderRole.TabDescription">Fire a random ray at a player: blind, freeze, death or consume.
+After firing, you cannot kill until the next meeting ends.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="BeholderWikiDesc">Fire a random ray at a player: blind, freeze, death or consume.
+After firing, you cannot kill until the next meeting ends.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.BeholderRole.MenuRoleDesc">Rays and kills.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AmnesiacRole">Amnesiac</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AmnesiacRole.IntroBlurb">Remember who you were.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AmnesiacRole.MedDescription">Remember who you were.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AmnesiacRole.TabDescription">Use the report button on a body to remember that player's role and become it.
+If the role cannot be remembered, the body is reported as normal.</string>
+    <string name="AmnesiacWikiDesc">Use the report button on a body to remember that player's role and become it.
+If the role cannot be remembered, the body is reported as normal.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.AmnesiacRole.MenuRoleDesc">Remember a dead player's role.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.VultureRole">Vulture</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.VultureRole.IntroBlurb">Eat bodies to win.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.VultureRole.MedDescription">Eat bodies to win.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.VultureRole.TabDescription">Eat bodies with your button. Eat enough of them and you win.
+Eaten bodies cannot be reported.</string>
+    <string name="VultureWikiDesc">Eat bodies with your button. Eat enough of them and you win.
+Eaten bodies cannot be reported.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.VultureRole.MenuRoleDesc">Eat enough bodies to win.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.LawyerRole">Lawyer</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.LawyerRole.IntroBlurb">Win with your client.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.LawyerRole.MedDescription">Win with your client.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.LawyerRole.TabDescription">You are given a client. If your client wins, you win too.
+If your client dies, you become another role.</string>
+    <string name="LawyerWikiDesc">You are given a client. If your client wins, you win too.
+If your client dies, you become another role.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.LawyerRole.MenuRoleDesc">Win with your client.</string>
+    <string name="launchpad.button.assassinKill">Kill</string>
+    <string name="launchpad.button.assassinKill.WikiDesc">Kill the closest player. Your first kill decides your side.</string>
+    <string name="launchpad.button.beholderKill">Kill</string>
+    <string name="launchpad.button.beholderKill.WikiDesc">Kill the closest player. You cannot kill after firing a ray until the next meeting ends.</string>
+    <string name="launchpad.button.ray">Ray</string>
+    <string name="launchpad.button.ray.WikiDesc">Pick a player and fire a random ray at them. Once per round.</string>
+    <string name="launchpad.button.eat">Eat</string>
+    <string name="launchpad.button.eat.WikiDesc">Eat the closest body so nobody can report it. Eat enough bodies to win.</string>
+    <string name="launchpad.assassin.impostor">You have become an Impostor!</string>
+    <string name="launchpad.assassin.sheriff">You have become a Sheriff!</string>
+    <string name="launchpad.assassin.neutral">You stay a Neutral killer!</string>
+    <string name="launchpad.beholder.hit">The {ray} ray hit {name}.</string>
+    <string name="launchpad.beholder.ray.Blind">blind</string>
+    <string name="launchpad.beholder.ray.Freeze">freeze</string>
+    <string name="launchpad.beholder.ray.Death">death</string>
+    <string name="launchpad.beholder.ray.Consume">consume</string>
+    <string name="launchpad.amnesiac.failed">That role cannot be remembered.</string>
+    <string name="launchpad.amnesiac.remembered">You remembered: you are the {role}!</string>
+    <string name="launchpad.amnesiac.reportButton">Remember</string>
+    <string name="launchpad.vulture.ate">Body eaten! ({eaten}/{total})</string>
+    <string name="launchpad.lawyer.client">Client</string>
+    <string name="launchpad.lawyer.lawyer">Lawyer</string>
+    <string name="launchpad.lawyer.assigned">Your client is {name}.</string>
+    <string name="launchpad.gameover.assassin.win">Assassin Wins!</string>
+    <string name="launchpad.gameover.beholder.win">Beholder Wins!</string>
+    <string name="launchpad.gameover.vulture.win">Vulture Wins!</string>
+    <string name="launchpad.options.assassin">Assassin</string>
+    <string name="launchpad.options.assassin.killCooldown">Kill Cooldown</string>
+    <string name="launchpad.options.beholder">Beholder</string>
+    <string name="launchpad.options.beholder.killCooldown">Kill Cooldown</string>
+    <string name="launchpad.options.beholder.rayCooldown">Ray Cooldown</string>
+    <string name="launchpad.options.beholder.blindRay">Enable The Blind Ray</string>
+    <string name="launchpad.options.beholder.freezeRay">Enable The Freeze Ray</string>
+    <string name="launchpad.options.beholder.deathRay">Enable The Death Ray</string>
+    <string name="launchpad.options.beholder.consumeRay">Enable The Consume Ray</string>
+    <string name="launchpad.options.amnesiac">Amnesiac</string>
+    <string name="launchpad.options.amnesiac.showArrows">Show An Arrow To The Nearest Body</string>
+    <string name="launchpad.options.amnesiac.canUseVent">Can Use Vents</string>
+    <string name="launchpad.options.amnesiac.reportWhenFailed">Report The Body If The Role Cannot Be Remembered</string>
+    <string name="launchpad.options.vulture">Vulture</string>
+    <string name="launchpad.options.vulture.showArrows">Show An Arrow To The Nearest Body</string>
+    <string name="launchpad.options.vulture.bodiesToWin">Bodies To Eat To Win</string>
+    <string name="launchpad.options.vulture.canUseVent">Can Use Vents</string>
+    <string name="launchpad.options.vulture.eatCooldown">Eat Cooldown</string>
+    <string name="launchpad.options.vulture.maxEatenPerRound">Bodies That Can Be Eaten Per Round</string>
+    <string name="launchpad.options.lawyer">Lawyer</string>
+    <string name="launchpad.options.lawyer.canTargetImpostor">Client Can Be An Impostor</string>
+    <string name="launchpad.options.lawyer.canTargetNeutralKiller">Client Can Be A Neutral Killer</string>
+    <string name="launchpad.options.lawyer.canTargetCoven">Client Can Be Coven</string>
+    <string name="launchpad.options.lawyer.canTargetCrewmate">Client Can Be A Crewmate</string>
+    <string name="launchpad.options.lawyer.canTargetJester">Client Can Be A Jester</string>
+    <string name="launchpad.options.lawyer.knowTargetRole">Lawyer Sees The Client's Role</string>
+    <string name="launchpad.options.lawyer.targetKnowsLawyer">Client Knows Who The Lawyer Is</string>
+    <string name="launchpad.options.lawyer.changeRoleAfterTargetDeath">Change Role When The Client Dies</string>
+    <string name="launchpad.options.lawyer.becomes">Role After The Client Dies</string>
+    <!-- Batch 5 (part 1) neutrals ported from TOHO: SchrodingersCat, Shroud, Glitch, Pelican -->
+    <string name="LaunchpadRevamped.Roles.Neutral.SchrodingersCatRole">Schrodinger's Cat</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.SchrodingersCatRole.IntroBlurb">Join the team of whoever tries to kill you first.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.SchrodingersCatRole.MedDescription">Join the team of whoever tries to kill you first.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.SchrodingersCatRole.TabDescription">The first player who tries to kill you fails, and you join their team.
+You win whenever that player wins.</string>
+    <string name="SchrodingersCatWikiDesc">The first player who tries to kill you fails, and you join their team.
+You win whenever that player wins.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.SchrodingersCatRole.MenuRoleDesc">Win with your first attacker.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.ShroudRole">Shroud</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.ShroudRole.IntroBlurb">Shroud players to make them kill.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.ShroudRole.MedDescription">Shroud players to make them kill.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.ShroudRole.TabDescription">Your button shrouds a player instead of killing them.
+A shrouded player kills the first player who comes close, and dies at the end of the next meeting if they have not.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="ShroudWikiDesc">Your button shrouds a player instead of killing them.
+A shrouded player kills the first player who comes close, and dies at the end of the next meeting if they have not.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.ShroudRole.MenuRoleDesc">Make shrouded players kill.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.GlitchRole">Glitch</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.GlitchRole.IntroBlurb">Hack, mimic and kill.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.GlitchRole.MedDescription">Hack, mimic and kill.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.GlitchRole.TabDescription">Kill with your button, hack a player so they cannot report, kill or use vents for a while, or mimic another player's look.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="GlitchWikiDesc">Kill with your button, hack a player so they cannot report, kill or use vents for a while, or mimic another player's look.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.GlitchRole.MenuRoleDesc">Hack, mimic, kill.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.PelicanRole">Pelican</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.PelicanRole.IntroBlurb">Swallow players, then they die.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.PelicanRole.MedDescription">Swallow players, then they die.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.PelicanRole.TabDescription">Your button swallows a player and moves them out of the map. When a meeting starts they die, unless you were killed first.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="PelicanWikiDesc">Your button swallows a player and moves them out of the map. When a meeting starts they die, unless you were killed first.
+A Neutral killer wins by being nearly the last player alive.</string>
+    <string name="LaunchpadRevamped.Roles.Neutral.PelicanRole.MenuRoleDesc">Swallow your victims.</string>
+    <string name="launchpad.button.shroud">Shroud</string>
+    <string name="launchpad.button.shroud.WikiDesc">Shroud the closest player. They kill the first player who comes near, or die after the next meeting.</string>
+    <string name="launchpad.button.glitchKill">Kill</string>
+    <string name="launchpad.button.glitchKill.WikiDesc">Kill the closest player.</string>
+    <string name="launchpad.button.glitchHack">Hack</string>
+    <string name="launchpad.button.glitchHack.WikiDesc">Hack the closest player. For a while they cannot report, kill or use vents.</string>
+    <string name="launchpad.button.glitchMimic">Mimic</string>
+    <string name="launchpad.button.glitchMimic.WikiDesc">Pick a player and look like them for a while.</string>
+    <string name="launchpad.button.pelicanEat">Swallow</string>
+    <string name="launchpad.button.pelicanEat.WikiDesc">Swallow the closest player. They die when the next meeting starts unless you are killed first.</string>
+    <string name="launchpad.cat.teammate">Teammate</string>
+    <string name="launchpad.cat.cat">Cat</string>
+    <string name="launchpad.cat.bound">{name} tried to kill you. You are on their team now.</string>
+    <string name="launchpad.cat.found">You found a Cat! It is on your team now.</string>
+    <string name="launchpad.shroud.shrouded">{name} is shrouded.</string>
+    <string name="launchpad.glitch.hacked">The Glitch hacked you! You cannot report, kill or use vents.</string>
+    <string name="launchpad.glitch.hackedTarget">{name} is hacked.</string>
+    <string name="launchpad.glitch.noReport">You are hacked and cannot report.</string>
+    <string name="launchpad.pelican.cannotEat">That player cannot be swallowed right now.</string>
+    <string name="launchpad.pelican.ate">{name} was swallowed.</string>
+    <string name="launchpad.pelican.swallowed">You were swallowed by the Pelican!</string>
+    <string name="launchpad.pelican.noReport">You are inside the Pelican and cannot report.</string>
+    <string name="launchpad.gameover.shroud.win">Shroud Wins!</string>
+    <string name="launchpad.gameover.glitch.win">Glitch Wins!</string>
+    <string name="launchpad.gameover.pelican.win">Pelican Wins!</string>
+    <string name="launchpad.options.shroud">Shroud</string>
+    <string name="launchpad.options.shroud.shroudCooldown">Shroud Cooldown</string>
+    <string name="launchpad.options.shroud.canUseVent">Can Use Vents</string>
+    <string name="launchpad.options.glitch">Glitch</string>
+    <string name="launchpad.options.glitch.killCooldown">Kill Cooldown</string>
+    <string name="launchpad.options.glitch.hackCooldown">Hack Cooldown</string>
+    <string name="launchpad.options.glitch.hackDuration">Hack Duration</string>
+    <string name="launchpad.options.glitch.mimicCooldown">Mimic Cooldown</string>
+    <string name="launchpad.options.glitch.mimicDuration">Mimic Duration</string>
+    <string name="launchpad.options.glitch.canUseVent">Can Use Vents</string>
+    <string name="launchpad.options.pelican">Pelican</string>
+    <string name="launchpad.options.pelican.killCooldown">Swallow Cooldown</string>
+    <string name="launchpad.options.pelican.canUseVent">Can Use Vents</string>
+    <!-- Batch 6 Coven roles ported from TOHO: WitchDoctor, Conjurer, Harvester, PotionMaster, VoodooMaster -->
+    <string name="LaunchpadRevamped.Roles.Coven.WitchDoctorRole">Witch Doctor</string>
+    <string name="LaunchpadRevamped.Roles.Coven.WitchDoctorRole.IntroBlurb">Enchant players into the Coven.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.WitchDoctorRole.MedDescription">Enchant players into the Coven.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.WitchDoctorRole.TabDescription">Enchant a player with your ability, a limited number of times.
+An enchanted player keeps their role but counts as part of the Coven and wins with it.</string>
+    <string name="WitchDoctorWikiDesc">Enchant a player with your ability, a limited number of times.
+An enchanted player keeps their role but counts as part of the Coven and wins with it.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.WitchDoctorRole.MenuRoleDesc">Enchant players into the Coven.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.ConjurerRole">Conjurer</string>
+    <string name="LaunchpadRevamped.Roles.Coven.ConjurerRole.IntroBlurb">Mark a spot, then call down a meteor.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.ConjurerRole.MedDescription">Mark a spot, then call down a meteor.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.ConjurerRole.TabDescription">Use your ability to mark your position, then use it again to set off a blast at every mark.
+Everyone close to a mark dies. Coven members are spared unless the setting says otherwise.</string>
+    <string name="ConjurerWikiDesc">Use your ability to mark your position, then use it again to set off a blast at every mark.
+Everyone close to a mark dies. Coven members are spared unless the setting says otherwise.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.ConjurerRole.MenuRoleDesc">Mark, then blast.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.HarvesterRole">Harvester</string>
+    <string name="LaunchpadRevamped.Roles.Coven.HarvesterRole.IntroBlurb">Swap and steal modifiers.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.HarvesterRole.MedDescription">Swap and steal modifiers.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.HarvesterRole.TabDescription">Pick two players with your ability. When the next meeting starts they swap their game modifiers.
+While you live, a Coven member who kills takes some of the victim's modifiers.</string>
+    <string name="HarvesterWikiDesc">Pick two players with your ability. When the next meeting starts they swap their game modifiers.
+While you live, a Coven member who kills takes some of the victim's modifiers.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.HarvesterRole.MenuRoleDesc">Swap and steal modifiers.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.PotionMasterRole">Potion Master</string>
+    <string name="LaunchpadRevamped.Roles.Coven.PotionMasterRole.IntroBlurb">Reveal roles and protect players.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.PotionMasterRole.MedDescription">Reveal roles and protect players.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.PotionMasterRole.TabDescription">Use your ability to switch between two potions.
+Reveal shows you a player's role for good. Barrier stops anyone from killing a player until the next meeting ends.</string>
+    <string name="PotionMasterWikiDesc">Use your ability to switch between two potions.
+Reveal shows you a player's role for good. Barrier stops anyone from killing a player until the next meeting ends.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.PotionMasterRole.MenuRoleDesc">Reveal or protect.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.VoodooMasterRole">Voodoo Master</string>
+    <string name="LaunchpadRevamped.Roles.Coven.VoodooMasterRole.IntroBlurb">Make dolls that take your hits.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.VoodooMasterRole.MedDescription">Make dolls that take your hits.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.VoodooMasterRole.TabDescription">Put dolls on players. While a doll is out, a non-Coven player who attacks you kills one of your dolls instead.
+Dolls are gone after the next meeting.</string>
+    <string name="VoodooMasterWikiDesc">Put dolls on players. While a doll is out, a non-Coven player who attacks you kills one of your dolls instead.
+Dolls are gone after the next meeting.</string>
+    <string name="LaunchpadRevamped.Roles.Coven.VoodooMasterRole.MenuRoleDesc">Dolls take the hits.</string>
+    <string name="launchpad.modifier.enchanted">Enchanted</string>
+    <string name="launchpad.modifier.enchanted.TabDescription">A Witch Doctor enchanted you. You keep your role but you are part of the Coven and win with it.</string>
+    <string name="launchpad.button.enchant">Enchant</string>
+    <string name="launchpad.button.enchant.WikiDesc">Enchant the closest player so they join the Coven. A limited number of uses.</string>
+    <string name="launchpad.button.conjure">Mark</string>
+    <string name="launchpad.button.conjure.WikiDesc">Mark your position. Use it again to set off a blast at every mark.</string>
+    <string name="launchpad.button.conjureBlast">Blast</string>
+    <string name="launchpad.button.potion">Potion</string>
+    <string name="launchpad.button.potion.WikiDesc">Use the selected potion on the closest player.</string>
+    <string name="launchpad.button.potionSwitch">Switch</string>
+    <string name="launchpad.button.potionSwitch.WikiDesc">Switch between the Reveal potion and the Barrier potion.</string>
+    <string name="launchpad.button.doll">Doll</string>
+    <string name="launchpad.button.doll.WikiDesc">Put a doll on the closest player. Attacks on you hit a doll instead.</string>
+    <string name="launchpad.button.harvest">Harvest</string>
+    <string name="launchpad.button.harvest.WikiDesc">Pick a player. Two picks swap their modifiers when the next meeting starts.</string>
+    <string name="launchpad.witchDoctor.enchanted">{name} is enchanted and joins the Coven.</string>
+    <string name="launchpad.witchDoctor.youAreEnchanted">A Witch Doctor enchanted you. You are part of the Coven now!</string>
+    <string name="launchpad.conjurer.marked">Position marked!</string>
+    <string name="launchpad.conjurer.meteor">The meteor strikes!</string>
+    <string name="launchpad.potionMaster.reveal">Reveal</string>
+    <string name="launchpad.potionMaster.barrier">Barrier</string>
+    <string name="launchpad.potionMaster.revealCoven">That player is in the Coven already.</string>
+    <string name="launchpad.potionMaster.none">You have no potions of that kind left.</string>
+    <string name="launchpad.potionMaster.revealed">{name} is the {role}.</string>
+    <string name="launchpad.potionMaster.protected">{name} is protected until the next meeting ends.</string>
+    <string name="launchpad.potionMaster.blocked">A barrier stopped your attack!</string>
+    <string name="launchpad.potionMaster.switched">Selected potion: {potion}</string>
+    <string name="launchpad.voodooMaster.noDolls">You cannot make more dolls this round.</string>
+    <string name="launchpad.voodooMaster.noDollCoven">You cannot put a doll on a Coven member.</string>
+    <string name="launchpad.voodooMaster.dolled">{name} has a doll now.</string>
+    <string name="launchpad.voodooMaster.saved">A doll took the hit meant for you!</string>
+    <string name="launchpad.harvester.full">You already picked two players.</string>
+    <string name="launchpad.harvester.added">{name} is picked for the swap.</string>
+    <string name="launchpad.options.witchDoctor">Witch Doctor</string>
+    <string name="launchpad.options.witchDoctor.enchantCooldown">Enchant Cooldown</string>
+    <string name="launchpad.options.witchDoctor.recruits">Number Of Enchants</string>
+    <string name="launchpad.options.conjurer">Conjurer</string>
+    <string name="launchpad.options.conjurer.conjureCooldown">Conjure Cooldown</string>
+    <string name="launchpad.options.conjurer.conjureRadius">Blast Radius</string>
+    <string name="launchpad.options.conjurer.covenDies">Coven Members Die In The Blast</string>
+    <string name="launchpad.options.harvester">Harvester</string>
+    <string name="launchpad.options.harvester.swapCooldown">Pick Cooldown</string>
+    <string name="launchpad.options.harvester.amountStolen">Modifiers Taken Per Kill</string>
+    <string name="launchpad.options.harvester.maxModifiersCoven">Most Modifiers A Coven Member Can Hold</string>
+    <string name="launchpad.options.potionMaster">Potion Master</string>
+    <string name="launchpad.options.potionMaster.potionCooldown">Potion Cooldown</string>
+    <string name="launchpad.options.potionMaster.maxReveals">Reveal Potions</string>
+    <string name="launchpad.options.potionMaster.maxBarriers">Barrier Potions</string>
+    <string name="launchpad.options.voodooMaster">Voodoo Master</string>
+    <string name="launchpad.options.voodooMaster.voodooCooldown">Doll Cooldown</string>
+    <string name="launchpad.options.voodooMaster.dollsPerRound">Dolls Per Round</string>
+    <string name="launchpad.options.voodooMaster.canDollCoven">Can Put A Doll On Coven Members</string>
 </resources>

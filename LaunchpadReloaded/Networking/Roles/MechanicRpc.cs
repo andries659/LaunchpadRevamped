@@ -3,7 +3,6 @@ using LaunchpadRevamped.Roles.Crewmate;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.Translation;
 using Reactor.Networking.Attributes;
-using System.Collections.Generic;
 
 namespace LaunchpadRevamped.Networking.Roles;
 
@@ -26,10 +25,7 @@ public static class MechanicRpc
         if (delta < 0f && mechanic.AmOwner)
         {
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-                MiraLocaleManager.GetParsed("launchpad.mechanic.fixed", new Dictionary<string, string>
-                {
-                    ["{uses}"] = MechanicUtilities.GetUses(mechanic.PlayerId).ToString("0.#"),
-                }),
+                LocaleFormat.Parsed("launchpad.mechanic.fixed", ("{uses}", MechanicUtilities.GetUses(mechanic.PlayerId).ToString("0.#"))),
                 LaunchpadPalette.MechanicColor);
         }
     }

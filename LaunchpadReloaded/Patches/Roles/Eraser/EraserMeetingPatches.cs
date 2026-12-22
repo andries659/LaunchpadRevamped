@@ -16,9 +16,9 @@ namespace LaunchpadRevamped.Patches.Roles.Eraser;
 
 /// <summary>
 /// Meeting UI of the Eraser: a third button next to the green confirm and red cancel buttons of a player row. It is
-/// cloned from the confirm button, so it keeps the confirm button's box, collider, hover glow and button group (it
-/// appears and disappears together with them). The box is tinted red, the hover glow is changed from green to red,
-/// the check mark is hidden and LaunchpadAssets.EraseButton is drawn on top. It sits to the left of the confirm button.
+/// cloned from the confirm button, so it keeps the confirm button's collider and button group (it appears and
+/// disappears together with them). The cloned graphics are hidden and LaunchpadAssets.EraseButton is drawn in their
+/// place. It sits to the left of the confirm button.
 ///
 /// The button is available for every player, even ones that cannot be erased, so it never gives away who is a
 /// Neutral or Coven.
@@ -26,14 +26,11 @@ namespace LaunchpadRevamped.Patches.Roles.Eraser;
 [HarmonyPatch(typeof(MeetingHud))]
 public static class EraserMeetingPatches
 {
-    // Tint of the button's box. Tweak to taste.
-    private static readonly Color BoxColor = new(0.8f, 0.1f, 0.1f);
+    // Color of the border shown while the mouse is over the button. Tweak to taste.
+    private static readonly Color HoverBorderColor = new(1f, 0.15f, 0.15f);
 
-    // Color of the glow the button gets while the mouse is over it (the confirm button's is green). Tweak to taste.
-    private static readonly Color HoverGlowColor = new(1f, 0.15f, 0.15f);
-
-    // How much of the box the icon fills (0.7 = 70%). Tweak to taste.
-    private const float IconFill = 0.7f;
+    // How far the border sticks out around the button (1.12 = 12% bigger than the button).
+    private const float BorderScale = 1.12f;
 
     // Used when the row has no cancel button to measure the button spacing from.
     private static readonly Vector3 FallbackSpacing = new(0.6f, 0f, 0f);
@@ -102,6 +99,15 @@ public static class EraserMeetingPatches
 
             var target = GameData.Instance.GetPlayerById(targetId);
             button.SetActive(can && target != null && !target.IsDead && !target.Disconnected);
+
+            // The cloned green highlight gets switched back on by the game, so keep hiding everything but ours.
+            foreach (var renderer in button.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (renderer && renderer.name is not ("EraseIcon" or "EraseBorder"))
+                {
+                    renderer.enabled = false;
+                }
+            }
         }
     }
 
@@ -132,27 +138,17 @@ public static class EraserMeetingPatches
         go.transform.localRotation = confirm.localRotation;
         go.transform.localScale = confirm.localScale;
 
-        // The box (the renderer on the button itself) stays and is tinted red. Every other renderer on the clone
-        // (the green check mark) is hidden and replaced by our own icon child.
+        // EraseButton.png is a complete button (box and icon), so hide every renderer of the clone, box included,
+        // and draw our sprite in its place.
         var root = go.GetComponent<SpriteRenderer>();
-        if (root)
-        {
-            root.color = BoxColor;
-        }
+        var boxSize = root && root.sprite ? root.sprite.bounds.size : Vector3.one * 0.5f;
 
         foreach (var renderer in go.GetComponentsInChildren<SpriteRenderer>(true))
         {
-            if (renderer && renderer.gameObject != go)
+            if (renderer)
             {
                 renderer.enabled = false;
             }
-        }
-
-        // The glow the confirm button gets on hover is driven by its ButtonRolloverHandler. Make it red.
-        var rollover = go.GetComponent<ButtonRolloverHandler>();
-        if (rollover)
-        {
-            rollover.OverColor = HoverGlowColor;
         }
 
         var iconObject = new GameObject("EraseIcon");
@@ -162,23 +158,47 @@ public static class EraserMeetingPatches
 
         var iconRenderer = iconObject.AddComponent<SpriteRenderer>();
         iconRenderer.sprite = sprite;
-        iconRenderer.color = Color.white;
         if (root)
         {
             iconRenderer.sortingLayerID = root.sortingLayerID;
             iconRenderer.sortingOrder = root.sortingOrder + 1;
         }
 
-        // Fit the icon inside the box, whatever the PNG's resolution is.
-        var boxSize = root && root.sprite ? root.sprite.bounds.size : Vector3.one;
+        // Make our sprite the same size as the box it replaces, whatever the PNG's resolution is.
         var spriteSize = sprite.bounds.size;
-        var iconScale = Mathf.Min(boxSize.x, boxSize.y) * IconFill / Mathf.Max(spriteSize.x, spriteSize.y, 0.01f);
+        var iconScale = Mathf.Min(boxSize.x / spriteSize.x, boxSize.y / spriteSize.y);
         iconObject.transform.localScale = Vector3.one * iconScale;
 
-        // Keep the clone's collider and hover behaviour, only replace what a click does.
+        // Our own hover border: a slightly bigger, red tinted copy of the sprite behind the button.
+        var borderObject = new GameObject("EraseBorder");
+        borderObject.transform.SetParent(go.transform, false);
+        borderObject.transform.localPosition = new Vector3(0f, 0f, -0.05f);
+        borderObject.transform.localScale = Vector3.one * (iconScale * BorderScale);
+        borderObject.layer = go.layer;
+
+        var border = borderObject.AddComponent<SpriteRenderer>();
+        border.sprite = sprite;
+        border.color = Color.clear;
+        border.sortingLayerID = iconRenderer.sortingLayerID;
+        border.sortingOrder = iconRenderer.sortingOrder;
+        iconRenderer.sortingOrder++;
+
+        // The cloned rollover handler is not needed, the button's own mouse events show the border instead.
+        var rollover = go.GetComponent<ButtonRolloverHandler>();
+        if (rollover)
+        {
+            rollover.enabled = false;
+        }
+
+        // Keep the clone's collider, replace what hovering and clicking do.
         var button = go.GetComponent<PassiveButton>();
         if (button)
         {
+            button.OnMouseOver = new UnityEvent();
+            button.OnMouseOver.AddListener((UnityAction)(() => border.color = HoverBorderColor));
+            button.OnMouseOut = new UnityEvent();
+            button.OnMouseOut.AddListener((UnityAction)(() => border.color = Color.clear));
+
             button.OnClick = new Button.ButtonClickedEvent();
             button.OnClick.AddListener((UnityAction)(() => PlayerControl.LocalPlayer.RpcErase(targetId)));
         }

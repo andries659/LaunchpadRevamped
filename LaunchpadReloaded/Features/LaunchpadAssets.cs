@@ -151,6 +151,7 @@ public static class LaunchpadAssets
     public static readonly LoadableAsset<GameObject> ReaperDisplay = new LoadableBundleAsset<GameObject>("ReaperSoulDisplay", Bundle);
     public static readonly LoadableAsset<GameObject> Notepad = new LoadableBundleAsset<GameObject>("Notepad", Bundle);
     public static readonly LoadableAsset<GameObject> NodeGame = new LoadableBundleAsset<GameObject>("NodeMinigame", Bundle);
+    public static readonly LoadableAsset<Sprite> MapTablet = new LoadableResourceAsset("LaunchpadRevamped.Resources.MapTablet.png");
 
     public static readonly LoadableAsset<GameObject> PlayerTags = new LoadableBundleAsset<GameObject>("PlayerTags", Bundle);
 }

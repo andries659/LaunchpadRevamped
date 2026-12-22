@@ -5,7 +5,6 @@ using MiraAPI.Hud;
 using MiraAPI.Translation;
 using MiraAPI.Utilities.Assets;
 using UnityEngine;
-using System.Collections.Generic;
 
 namespace LaunchpadRevamped.Buttons.Crewmate;
 
@@ -40,10 +39,7 @@ public class EmpathChooseButton : BaseLaunchpadButton
             }
 
             EmpathUtilities.Select(plr);
-            EmpathUtilities.Notify(MiraLocaleManager.GetParsed("launchpad.empath.selected", new Dictionary<string, string>
-            {
-                ["{name}"] = plr.Data.PlayerName,
-            }));
+            EmpathUtilities.Notify(LocaleFormat.Parsed("launchpad.empath.selected", ("{name}", plr.Data.PlayerName)));
             playerMenu.Close();
         });
     }

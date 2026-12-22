@@ -1,3 +1,4 @@
+using AmongUs.GameOptions;
 using System.Collections.Generic;
 using System.Linq;
 using LaunchpadRevamped.Options.Roles.Crewmate;
@@ -6,7 +7,6 @@ using MiraAPI.Events;
 using MiraAPI.Events.Vanilla.Gameplay;
 using MiraAPI.GameOptions;
 using MiraAPI.Roles;
-using AmongUs.GameOptions;
 
 namespace LaunchpadRevamped.Utilities;
 

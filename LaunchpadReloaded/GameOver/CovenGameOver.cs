@@ -15,7 +15,7 @@ public sealed class CovenGameOver : CustomGameOver
     {
         // Players darkened by the Dark Fairy win together with the Coven.
         return winners.Length > 0 && winners.All(winner => winner.Role is ICovenRole
-                                                           || (winner.Object && winner.Object.HasModifier<DarkenedModifier>()));
+                                                           || (winner.Object && (winner.Object.HasModifier<DarkenedModifier>() || winner.Object.HasModifier<EnchantedModifier>())));
     }
 
     public override void AfterEndGameSetup(EndGameManager endGameManager)

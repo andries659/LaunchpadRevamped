@@ -3,7 +3,6 @@ using LaunchpadRevamped.Roles.Crewmate;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.Translation;
 using Reactor.Networking.Attributes;
-using System.Collections.Generic;
 
 namespace LaunchpadRevamped.Networking.Roles;
 
@@ -39,10 +38,7 @@ public static class CopyCatRpc
         if (copycat.AmOwner)
         {
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-                MiraLocaleManager.GetParsed("launchpad.copyCat.copied", new Dictionary<string, string>
-                {
-                    ["{role}"] = CopyCatUtilities.RoleName(role.Value),
-                }),
+                LocaleFormat.Parsed("launchpad.copyCat.copied", ("{role}", CopyCatUtilities.RoleName(role.Value))),
                 LaunchpadPalette.CopyCatColor);
         }
 

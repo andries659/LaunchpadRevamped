@@ -64,19 +64,12 @@ public static class AnalystUtilities
             Records.TryGetValue(body.PlayerId, out var record);
             var victimRole = record?.VictimRole ?? (body.Role ? AbilityUtils.RoleDisplayName(body.Role) : "?");
 
-            var text = MiraLocaleManager.GetParsed("launchpad.analyst.victim", new Dictionary<string, string>
-            {
-                ["{name}"] = body.PlayerName,
-                ["{role}"] = victimRole,
-            });
+            var text = LocaleFormat.Parsed("launchpad.analyst.victim", ("{name}", body.PlayerName), ("{role}", victimRole));
             if (OptionGroupSingleton<AnalystOptions>.Instance.CanKnowKiller)
             {
                 text += "\n" + (record == null
                     ? MiraLocaleManager.Get("launchpad.analyst.killerUnknown", "The killer could not be determined.")
-                    : MiraLocaleManager.GetParsed("launchpad.analyst.killer", new Dictionary<string, string>
-                      {
-                          ["{role}"] = record.KillerRole,
-                      }));
+                    : LocaleFormat.Parsed("launchpad.analyst.killer", ("{role}", record.KillerRole)));
             }
 
             RpcWelcomeMessage.ShowLocal($"<color=#{ColorUtility.ToHtmlStringRGB(LaunchpadPalette.AnalystColor)}>{text}</color>");

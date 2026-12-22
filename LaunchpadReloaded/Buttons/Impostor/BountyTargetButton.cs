@@ -27,6 +27,11 @@ public class BountyTargetButton : BaseLaunchpadButton
 
     public override bool CanUse() => false;
 
+    protected override void OnClick()
+    {
+        // Nothing to do: this button only shows information and is never usable.
+    }
+
     private ArrowBehaviour? _arrow;
     private byte _shownTarget = BountyHunterUtilities.None;
 
@@ -61,10 +66,5 @@ public class BountyTargetButton : BaseLaunchpadButton
 
         _arrow!.gameObject.SetActive(true);
         _arrow.target = target!.transform.position;
-    }
-
-    protected override void OnClick()
-    {
-        // TODO: Implement button action
     }
 }

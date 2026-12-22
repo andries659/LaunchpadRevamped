@@ -3,7 +3,6 @@ using LaunchpadRevamped.Roles.Crewmate;
 using LaunchpadRevamped.Utilities;
 using MiraAPI.Translation;
 using Reactor.Networking.Attributes;
-using System.Collections.Generic;
 
 namespace LaunchpadRevamped.Networking.Roles;
 
@@ -44,10 +43,7 @@ public static class JailerRpc
         if (jailer.AmOwner && jailer.Data.Role is JailerRole && !jailer.Data.IsDead)
         {
             MiraAPI.Utilities.Helpers.CreateAndShowNotification(
-                MiraLocaleManager.GetParsed("launchpad.jailer.usesLeft", new Dictionary<string, string>
-            {
-                ["{uses}"] = usesLeft.ToString(),
-            }), LaunchpadPalette.JailerColor);
+                LocaleFormat.Parsed("launchpad.jailer.usesLeft", ("{uses}", usesLeft.ToString())), LaunchpadPalette.JailerColor);
         }
     }
 }

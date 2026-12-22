@@ -2,9 +2,8 @@ using LaunchpadRevamped.Buttons.Impostor;
 using LaunchpadRevamped.Options.Roles.Impostor;
 using LaunchpadRevamped.Roles.Impostor;
 using MiraAPI.Events;
-using MiraAPI.Events.Vanilla;
-using MiraAPI.Events.Vanilla.Meeting;
 using MiraAPI.Events.Vanilla.Gameplay;
+using MiraAPI.Events.Vanilla.Meeting;
 using MiraAPI.GameOptions;
 using MiraAPI.Hud;
 

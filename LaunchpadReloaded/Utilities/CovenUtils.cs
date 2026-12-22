@@ -15,7 +15,7 @@ public static class CovenUtils
 {
     public static bool IsCoven(PlayerControl? player)
     {
-        return player && player!.Data && player.Data.Role is ICovenRole;
+        return player && player!.Data && (player.Data.Role is ICovenRole || player.HasModifier<EnchantedModifier>());
     }
 
     /// <summary>

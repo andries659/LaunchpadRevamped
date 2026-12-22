@@ -75,4 +75,25 @@ public static class LaunchpadPalette
     public static readonly Color TrapsterColor = new Color32(230, 120, 60, 255);
     public static readonly Color BountyHunterColor = new Color32(200, 160, 60, 255);
     public static readonly Color ChronomancerColor = new Color32(90, 170, 230, 255);
+
+    // Ported from TOHO (role batches 1 to 3)
+    public static readonly Color DodoBirdColor = new Color32(235, 200, 120, 255);
+    public static readonly Color AssassinColor = new Color32(150, 20, 60, 255);
+    public static readonly Color BeholderColor = new Color32(150, 60, 200, 255);
+    public static readonly Color AmnesiacColor = new Color32(180, 200, 255, 255);
+    public static readonly Color VultureColor = new Color32(140, 100, 60, 255);
+    public static readonly Color LawyerColor = new Color32(70, 110, 170, 255);
+
+    // Ported from TOHO (role batches 1 to 3)
+    public static readonly Color SchrodingersCatColor = new Color32(200, 160, 120, 255);
+    public static readonly Color ShroudColor = new Color32(110, 70, 140, 255);
+    public static readonly Color GlitchColor = new Color32(70, 230, 140, 255);
+    public static readonly Color PelicanColor = new Color32(255, 200, 170, 255);
+
+    // Ported from TOHO (role batches 1 to 3)
+    public static readonly Color WitchDoctorColor = new Color32(120, 200, 160, 255);
+    public static readonly Color ConjurerColor = new Color32(230, 100, 200, 255);
+    public static readonly Color HarvesterColor = new Color32(150, 90, 160, 255);
+    public static readonly Color PotionMasterColor = new Color32(110, 170, 230, 255);
+    public static readonly Color VoodooMasterColor = new Color32(190, 110, 150, 255);
 }

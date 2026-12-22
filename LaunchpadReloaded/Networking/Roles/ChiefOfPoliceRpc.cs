@@ -1,3 +1,4 @@
+using AmongUs.GameOptions;
 using LaunchpadRevamped.Buttons.Crewmate;
 using LaunchpadRevamped.Features;
 using LaunchpadRevamped.Roles.Crewmate;
@@ -7,7 +8,6 @@ using MiraAPI.Networking;
 using MiraAPI.Roles;
 using MiraAPI.Translation;
 using Reactor.Networking.Attributes;
-using AmongUs.GameOptions;
 
 namespace LaunchpadRevamped.Networking.Roles;
 
